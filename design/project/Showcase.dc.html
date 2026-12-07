@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант C — Витрина стран</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#121212}a:hover{color:#555555}
+</style>
+</helmet>
+<div style="font-family: Manrope, system-ui, sans-serif; color: #121212; background: #FFFFFF; min-height: 2900px">
+
+<header style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" style="text-decoration: none; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">maxis<span style="color: #B4442E">.</span>visa</a>
+<nav aria-label="Основное меню" style="display: flex; gap: 26px; flex-wrap: wrap; font-weight: 700; font-size: 15px">
+<a href="#" style="text-decoration: none">США</a><a href="#" style="text-decoration: none">Германия</a><a href="#" style="text-decoration: none">Италия</a><a href="#" style="text-decoration: none">Франция</a><a href="#" style="text-decoration: none">Португалия</a><a href="#" style="text-decoration: none">Цены</a>
+</nav>
+<a href="#form" style="border: 2px solid #121212; text-decoration: none; font-weight: 800; padding: 11px 18px; border-radius: 0; font-size: 15px">Консультация</a>
+</header>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 48px">
+<h1 style="margin: 0 0 28px; font-family: Unbounded, sans-serif; font-size: 76px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; max-width: 1050px">Визы и ВНЖ. США и&nbsp;Европа.</h1>
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #4D4D4D; max-width: 620px">Пять стран, две услуги в каждой: виза для поездки и вид на жительство для переезда. Ведём от выбора программы до результата.</p>
+<a href="#form" style="background: #121212; color: #FFFFFF; text-decoration: none; font-weight: 800; padding: 19px 30px; font-size: 17px">Подобрать программу →</a>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{c}}" as="t" hint-placeholder-count="5">
+<a href="#" style="background: {{t.color}}; color: #FFFFFF; text-decoration: none; height: 340px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between">
+<span style="font-family: Unbounded, sans-serif; font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; opacity: 0.9">{{t.code}}</span>
+<span><b style="display: block; font-size: 22px; margin-bottom: 4px">{{t.name}}</b><span style="font-size: 14px; opacity: 0.85">{{t.from}}</span></span>
+</a>
+</sc-for>
+</section>
+
+<sc-for list="{{c}}" as="t" hint-placeholder-count="5">
+<section style="border-top: 2px solid #121212">
+<div style="max-width: 1280px; margin: 0 auto; padding: 44px 32px; display: grid; grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1fr); gap: 40px">
+<div><span style="display: inline-block; width: 44px; height: 8px; background: {{t.color}}; margin-bottom: 14px"></span>
+<h2 style="margin: 0 0 8px; font-family: Unbounded, sans-serif; font-size: 34px; letter-spacing: -0.03em">{{t.name}}</h2>
+<p style="margin: 0; font-size: 15px; color: #4D4D4D">{{t.note}}</p></div>
+<div><p style="margin: 0 0 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; color: {{t.color}}">ВИЗЫ</p>
+<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.55">{{t.visas}}</p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">{{t.visaPrice}}</p></div>
+<div><p style="margin: 0 0 10px; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; color: {{t.color}}">ВНЖ</p>
+<p style="margin: 0 0 14px; font-size: 17px; line-height: 1.55">{{t.vnzh}}</p>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">{{t.vnzhPrice}}</p></div>
+</div>
+</section>
+</sc-for>
+
+<section id="form" style="background: #121212; color: #FFFFFF; padding: 80px 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center">
+<img src="/_blob/abc235ce17e3196bf75b1869e400ea49" alt="Игорь Азаров" style="width: 220px; height: 260px; object-fit: cover">
+<div><p style="margin: 0 0 8px; color: #BDBDBD; font-size: 14px; font-weight: 700">Игорь Азаров</p>
+<p style="margin: 0 0 18px; color: #BDBDBD; font-size: 15px">Основатель Maxis Visa и визового направления Maxis Group в Белграде.</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF">Расскажите, куда хотите — подберём визу или ВНЖ</h2></div>
+<form style="display: grid; gap: 12px">
+<label style="display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: #BDBDBD">Имя<input type="text" style="font: 600 16px Manrope, sans-serif; padding: 14px; border: 0; background: #FFFFFF"></label>
+<label style="display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: #BDBDBD">Телефон или мессенджер<input type="tel" style="font: 600 16px Manrope, sans-serif; padding: 14px; border: 0; background: #FFFFFF"></label>
+<button type="button" style="background: #B4442E; color: #FFFFFF; border: 0; padding: 17px; font: 800 16px Manrope, sans-serif; cursor: pointer">Получить консультацию →</button>
+</form>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      c: [
+        { code: 'US', name: 'США', color: '#23395B', from: 'виза B1/B2 — 1 000 €', note: 'Подача в посольство США в Белграде, собеседование на русском.', visas: 'B1/B2, F-1, J-1, H-1B, L-1, O-1, E-2, K-1', visaPrice: '1 000 € — B1/B2', vnzh: 'Green Card: через работу, таланты и инвестиции', vnzhPrice: 'по запросу' },
+        { code: 'DE', name: 'Германия', color: '#2E2E2E', from: 'ВНЖ от 3 000 €', note: 'Национальная виза D, затем карта ВНЖ.', visas: 'Шенгенская виза C, национальная виза D', visaPrice: 'по запросу', vnzh: 'Работа, Голубая карта ЕС, Карта шансов, бизнес и фриланс', vnzhPrice: '3 000 – 9 000 €' },
+        { code: 'IT', name: 'Италия', color: '#B4442E', from: 'ВНЖ от 5 000 €', note: 'Виза D и карта Permesso di soggiorno.', visas: 'Шенгенская виза C, национальная виза D', visaPrice: 'по запросу', vnzh: 'Residenza Elettiva, бизнес, учёба, работа', vnzhPrice: '5 000 – 8 000 €' },
+        { code: 'FR', name: 'Франция', color: '#2B4C7E', from: 'ВНЖ от 8 000 €', note: 'Passeport Talent — карта сразу на 4 года.', visas: 'Шенгенская виза C, национальная виза D', visaPrice: 'по запросу', vnzh: 'Passeport Talent: бизнес, стартап, инвестор. Visiteur', vnzhPrice: '8 000 – 13 000 €' },
+        { code: 'PT', name: 'Португалия', color: '#1F6F5C', from: 'ВНЖ от 5 600 €', note: 'Виза D на 120 дней, затем карта AIMA.', visas: 'Шенгенская виза C, национальная виза D', visaPrice: 'по запросу', vnzh: 'D7, D8 Digital Nomad, учёба, работа, бизнес, Golden Visa', vnzhPrice: '5 600 – 9 000 €' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

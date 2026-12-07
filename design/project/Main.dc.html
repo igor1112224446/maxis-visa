@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Вариант A — Табло вылетов</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F4F6}
+a{color:#0E1116}a:hover{color:#FF4B1F}
+</style>
+</helmet>
+<div style="font-family: Onest, system-ui, sans-serif; color: #0E1116; background: #F3F4F6; min-height: 2700px">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em">
+<span style="width: 36px; height: 36px; border-radius: 8px; background: #0E1116; color: #FFFFFF; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 14px">MV</span>MAXIS VISA</a>
+<nav aria-label="Основное меню" style="display: flex; gap: 28px; flex-wrap: wrap; font-weight: 600; font-size: 15px">
+<a href="#" style="text-decoration: none">Визы</a><a href="#" style="text-decoration: none">ВНЖ</a><a href="#" style="text-decoration: none">Цены</a><a href="#" style="text-decoration: none">О компании</a><a href="#" style="text-decoration: none">Контакты</a>
+</nav>
+<a href="#form" style="background: #FF4B1F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 10px; font-size: 15px">Бесплатная консультация</a>
+</div>
+</header>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div>
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #FF4B1F">BEOGRAD · BEG → USA / EU</p>
+<h1 style="margin: 0 0 20px; font-size: 60px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 800">Визы и ВНЖ в США и Европу</h1>
+<p style="margin: 0 0 32px; font-size: 19px; line-height: 1.55; color: #4B5563; max-width: 520px">Туристические, рабочие и учебные визы, вид на жительство в Германии, Италии, Франции, Португалии и США. Подбираем программу и ведём вас до паспорта с визой или карты резидента.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px">
+<a href="#form" style="background: #FF4B1F; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 17px 26px; border-radius: 12px; font-size: 16px">Подобрать визу или ВНЖ</a>
+<a href="#napr" style="background: #FFFFFF; border: 1.5px solid #D1D5DB; text-decoration: none; font-weight: 700; padding: 16px 24px; border-radius: 12px; font-size: 16px">Все направления</a>
+</div>
+<div style="display: flex; gap: 28px; flex-wrap: wrap; font-size: 14px; color: #4B5563">
+<span><b style="color: #0E1116">Собеседование в США</b><br>в Белграде — на русском</span>
+<span><b style="color: #0E1116">5 стран</b><br>визы и ВНЖ</span>
+<span><b style="color: #0E1116">Консультация</b><br>бесплатно</span>
+</div>
+</div>
+
+<div style="background: #16191D; border-radius: 20px; padding: 26px 24px; box-shadow: 0 30px 60px rgba(14,17,22,0.25); font-family: 'JetBrains Mono', monospace; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 12px; color: #9CA3AF"><span>НАПРАВЛЕНИЯ · DEPARTURES</span><span>MAXIS VISA</span></div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 64px 104px; gap: 10px; font-size: 11px; color: #6B7280; padding: 0 0 10px; border-bottom: 1px solid #2A2F36">
+<span>КОД</span><span>НАПРАВЛЕНИЕ</span><span>ТИП</span><span style="text-align: right">ЦЕНА</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr) 64px 104px; gap: 10px; align-items: center; padding: 13px 0; border-bottom: 1px solid #23272D">
+<span style="background: #23272D; border-radius: 6px; padding: 6px 0; text-align: center; font-weight: 700; font-size: 15px">{{r.code}}</span>
+<span style="font-family: Onest, sans-serif; font-size: 15px; line-height: 1.3"><b>{{r.country}}</b><br><span style="color: #9CA3AF; font-size: 13px">{{r.what}}</span></span>
+<span style="font-size: 11px; font-weight: 700; color: #16191D; background: {{r.chip}}; border-radius: 6px; padding: 4px 0; text-align: center">{{r.type}}</span>
+<span style="text-align: right; font-weight: 700; font-size: 15px; color: #FFD166">{{r.price}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="napr" style="background: #FFFFFF; padding: 80px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+<h2 style="margin: 0 0 10px; font-size: 40px; letter-spacing: -0.03em">Направления: визы и ВНЖ</h2>
+<p style="margin: 0 0 36px; color: #4B5563; font-size: 17px">По каждой стране оформляем и визы, и вид на жительство.</p>
+<div style="border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); background: #0E1116; color: #FFFFFF; font-weight: 700; font-size: 14px">
+<span style="padding: 16px 22px">Страна</span><span style="padding: 16px 22px">Визы</span><span style="padding: 16px 22px">ВНЖ</span></div>
+<sc-for list="{{matrix}}" as="m" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid #E5E7EB; font-size: 15px; line-height: 1.5">
+<span style="padding: 20px 22px; font-weight: 800; font-size: 18px"><span style="font-family: 'JetBrains Mono', monospace; color: #FF4B1F; font-size: 13px; margin-right: 8px">{{m.code}}</span>{{m.country}}</span>
+<span style="padding: 20px 22px; color: #374151">{{m.visas}}</span>
+<span style="padding: 20px 22px; color: #374151">{{m.vnzh}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: center">
+<img src="/_blob/abc235ce17e3196bf75b1869e400ea49" alt="Игорь Азаров" style="width: 360px; height: 360px; object-fit: cover; border-radius: 20px">
+<div>
+<p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #FF4B1F">ОСНОВАТЕЛЬ</p>
+<h2 style="margin: 0 0 10px; font-size: 40px; letter-spacing: -0.03em">Игорь Азаров</h2>
+<p style="margin: 0 0 22px; font-size: 18px; color: #4B5563">Основатель Maxis Visa и визового направления Maxis Group в Белграде.</p>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 600; max-width: 640px">«Мы берём на себя всю бумажную работу и честно говорим о шансах ещё до оплаты.»</p>
+</div>
+</section>
+
+<section id="form" style="background: #FF4B1F; color: #FFFFFF; padding: 72px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center">
+<div><h2 style="margin: 0 0 14px; font-size: 44px; letter-spacing: -0.03em; color: #FFFFFF">Куда летим?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #FFE4DC">Оставьте контакты — за 15 минут подберём визу или программу ВНЖ и назовём стоимость.</p></div>
+<form style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: grid; gap: 12px; color: #0E1116">
+<label style="display: grid; gap: 6px; font-size: 13px; font-weight: 600">Имя<input type="text" style="font: 500 16px Onest, sans-serif; padding: 13px 14px; border: 1.5px solid #D1D5DB; border-radius: 10px"></label>
+<label style="display: grid; gap: 6px; font-size: 13px; font-weight: 600">Телефон, WhatsApp или Telegram<input type="tel" style="font: 500 16px Onest, sans-serif; padding: 13px 14px; border: 1.5px solid #D1D5DB; border-radius: 10px"></label>
+<button type="button" style="background: #0E1116; color: #FFFFFF; border: 0; border-radius: 10px; padding: 16px; font: 700 16px Onest, sans-serif; cursor: pointer">Получить консультацию</button>
+</form>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var V = '#8BE9C8', R = '#FFD166';
+    return {
+      rows: [
+        { code: 'US', country: 'США', what: 'Туристическая виза B1/B2', type: 'ВИЗА', chip: V, price: '1 000 €' },
+        { code: 'US', country: 'США', what: 'Green Card, иммиграция', type: 'ВНЖ', chip: R, price: 'по запросу' },
+        { code: 'DE', country: 'Германия', what: 'Работа, Голубая карта ЕС', type: 'ВНЖ', chip: R, price: 'от 3 000 €' },
+        { code: 'IT', country: 'Италия', what: 'Residenza Elettiva, бизнес', type: 'ВНЖ', chip: R, price: 'от 5 000 €' },
+        { code: 'FR', country: 'Франция', what: 'Passeport Talent на 4 года', type: 'ВНЖ', chip: R, price: '13 000 €' },
+        { code: 'PT', country: 'Португалия', what: 'D7, D8 Digital Nomad', type: 'ВНЖ', chip: R, price: 'от 5 600 €' },
+        { code: 'EU', country: 'Шенген', what: 'Туристическая виза C', type: 'ВИЗА', chip: V, price: 'по запросу' }
+      ],
+      matrix: [
+        { code: 'US', country: 'США', visas: 'Туристическая B1/B2 — 1 000 €, учёба F-1, обмен J-1, работа H-1B, L-1, O-1, инвестиции E-2, невеста K-1', vnzh: 'Green Card: через работу, таланты и инвестиции — по запросу' },
+        { code: 'DE', country: 'Германия', visas: 'Шенгенская виза C, национальная виза D: работа, Карта шансов, учёба', vnzh: 'Работа и Голубая карта — 3 000–5 000 €, бизнес и фриланс — 6 000–9 000 €' },
+        { code: 'IT', country: 'Италия', visas: 'Шенгенская виза C, национальная виза D: учёба, работа', vnzh: 'Residenza Elettiva, бизнес, учёба, работа — 5 000–8 000 €' },
+        { code: 'FR', country: 'Франция', visas: 'Шенгенская виза C, национальная виза D', vnzh: 'Passeport Talent на 4 года — 13 000 €, Visiteur — 8 000 €' },
+        { code: 'PT', country: 'Португалия', visas: 'Шенгенская виза C, национальная виза D', vnzh: 'D7, D8, учёба, работа, бизнес, Golden Visa — 5 600–9 000 €' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

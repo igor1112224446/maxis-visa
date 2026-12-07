@@ -1,0 +1,22 @@
+# Maxis Visa — сайт + CRM на Cloudflare Workers
+name = "maxis-visa"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[durable_objects.bindings]]
+name = "CRM"
+class_name = "CrmStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CrmStore"]
+
+[vars]
+ADMIN_LOGIN = "visamaxis"
+# SHA-256 от начального пароля. Пароль можно сменить в CRM → Настройки.
+ADMIN_PASSWORD_SHA256 = "2751b910020772244278e4c5cff5db9042cc1bcec7c89aa3ab42e9ea246749fe"

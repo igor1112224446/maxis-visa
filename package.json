@@ -1,0 +1,6 @@
+{
+  "name": "maxis-visa",
+  "private": true,
+  "scripts": { "build": "python3 build3.py", "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
