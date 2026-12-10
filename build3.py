@@ -87,7 +87,7 @@ PHOTOS = {
 }
 def photo(region, cls="photo", extra=""):
     url, alt, col = PHOTOS[region]
-    return f'<figure class="{cls}" style="background:{col}"><img src="{url}" alt="{alt}" loading="lazy">{extra}<figcaption>{alt}</figcaption></figure>'
+    return f'<figure class="{cls}" style="background:{col}"><img src="{url}" alt="{alt}" loading="lazy">{extra}</figure>'
 
 VISAS = B.VISAS
 UK = B.EXTRA
@@ -281,8 +281,8 @@ def gates_grid(items=None):
     out = []
     for g in items:
         vn = f'<div class="gl"><span class="tg t-vnzh">ВНЖ</span><span>{g["vnzh"]}</span></div>' if g["vnzh"] else ""
-        out.append(f'''<a class="gate" href="{g["href"]}">{photo(g["region"], "photo card-photo", f'<span class="ph-name">{g["country"]}</span>')}
-<div class="gate-body"><div class="gl"><span class="tg t-visa">ВИЗЫ</span><span>{g["visas"]}</span></div>{vn}
+        out.append(f'''<a class="gate" href="{g["href"]}">{photo(g["region"], "photo card-photo")}
+<div class="gate-body"><h3>{g["country"]}</h3><div class="gl"><span class="tg t-visa">ВИЗЫ</span><span>{g["visas"]}</span></div>{vn}
 <div class="gate-price"><b>{g["price"]}</b><span class="go">Подробнее →</span></div></div></a>''')
     return '<div class="gates">' + "".join(out) + "</div>"
 
@@ -571,10 +571,14 @@ TERMS_US = {"viza-b1-b2": "до 10 лет"}
 
 def build_index():
     b = head("Maxis Visa — визовый центр в Белграде: визы и ВНЖ в США и Европу", "Визовый центр в Белграде: визы и ВНЖ в США, Германию, Италию, Францию и Португалию, визы в Великобританию. Виза в США B1/B2 — 1 000 €, ВНЖ США через L-1A и EB-1C — $50 000.")
-    b += hero("", sign("✓", "Визовый центр в Белграде"), "Визы и ВНЖ <em>в США и Европу</em>",
-              "Оформляем туристические, рабочие и студенческие визы и вид на жительство в США, Германии, Италии, Франции и Португалии, а также визы в Великобританию. Подбираем программу, готовим документы и ведём до результата.",
-              board(FLIGHTS), '<a href="#form" class="btn btn-primary">Бесплатная консультация</a><a href="#strany" class="btn btn-ghost">Выбрать страну</a>',
-              [("", "Визы", "туристические, рабочие, учебные"), ("", "ВНЖ", "США и 4 страны ЕС"), ("", "Виза в США B1/B2", "1 000 € за человека"), ("", "Консультация", "бесплатно, на русском")])
+    facts = [("Визы", "туристические, рабочие, учебные"), ("ВНЖ", "США и 4 страны ЕС"), ("Виза в США B1/B2", "1 000 € за человека"), ("Консультация", "бесплатно, на русском")]
+    b += f'''<section class="hero banner"><div class="banner-bg"><img src="assets/hero-sheremetyevo.jpg" alt="Паспорт и посадочный талон на фоне аэропорта и Нью-Йорка" fetchpriority="high"></div>
+<div class="container"><div class="banner-text">{sign("✓", "Визовый центр в Белграде")}<h1>Визы и ВНЖ <em>в США и Европу</em></h1>
+<p class="lead">Оформляем туристические, рабочие и студенческие визы и вид на жительство в США, Германии, Италии, Франции и Португалии, а также визы в Великобританию. Подбираем программу, готовим документы и ведём до результата.</p>
+<div class="hero-facts">{"".join(f'<div class="hf"><small>{a}</small><b>{bb}</b></div>' for a, bb in facts)}</div>
+<div class="ctas"><a href="#form" class="btn btn-primary">Бесплатная консультация</a><a href="#ceny" class="btn btn-ghost">Направления и цены</a></div></div></div></section>
+<section class="section white" id="ceny"><div class="container"><div class="sec-head">{sign("€", "Направления и цены")}<h2>Визы и ВНЖ: что оформляем и сколько стоит</h2><p class="lead">Цена — сопровождение под ключ. Госпошлины оплачиваются отдельно.</p></div>{board(FLIGHTS)}</div></section>
+'''
     b += f'''<div class="arrivals"><div class="container"><span class="arr-label">{ic("check")}ОФОРМЛЯЕМ</span><div class="arr-list">{"".join(f"<span>{x}</span>" for x in ["Туристические визы", "Рабочие визы", "Студенческие визы", "Бизнес-визы", "Шенгенские визы", "Национальные визы D", "ВНЖ", "Грин-карта"])}</div></div></div>
 <section class="section" id="strany"><div class="container"><div class="sec-head">{sign("6", "Страны")}<h2>Визы и ВНЖ по странам</h2><p class="lead">Выберите страну: для каждой оформляем и визу для поездки, и вид на жительство для переезда.</p></div>{gates_grid()}</div></section>
 <section class="section white"><div class="container"><div class="sec-head">{sign("€", "Популярные услуги")}<h2>Визы и ВНЖ с фиксированной ценой</h2><p class="lead">Цена сопровождения под ключ. Госпошлины оплачиваются отдельно.</p></div>
