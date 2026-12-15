@@ -329,9 +329,12 @@ BLOG_GROUPS = [("Общее о визах", lambda p: p in GUIDES), ("США", l
                ("Европа", lambda p: p.get("tag") in ("Германия", "Италия", "Франция", "Португалия")),
                ("Сербия", lambda p: p.get("tag") == "Сербия")]
 
+def post_href(p):
+    return f'{p["service"]}.html#statya' if p.get("service") else f'{p["slug"]}.html'
+
 def posts(items=None):
     items = GUIDES[:3] if items is None else items
-    return '<div class="grid g3">' + "".join(f'''<a class="post" href="{p["slug"]}.html"><div class="post-top"><b>{p["label"]}</b><span>{p["tag"].upper()}</span></div><div class="post-body"><small>{p["tag"]}</small><h3>{p["title"]}</h3><p>{p["excerpt"]}</p><span class="more">Читать →</span></div></a>''' for p in items) + "</div>"
+    return '<div class="grid g3">' + "".join(f'''<a class="post" href="{post_href(p)}"><div class="post-top"><b>{p["label"]}</b><span>{p["tag"].upper()}</span></div><div class="post-body"><small>{p["tag"]}</small><h3>{p["title"]}</h3><p>{p["excerpt"]}</p><span class="more">Читать →</span></div></a>''' for p in items) + "</div>"
 
 def related(p, n=3):
     """Другие статьи: сначала той же группы, затем общие."""
@@ -548,7 +551,7 @@ def build_blog():
             b += f'<section class="section{" white" if i % 2 else ""}"><div class="container"><div class="sec-head"><h2>{name}</h2></div>{posts(items)}</div></section>'
     b += counter()
     write("blog.html", b + foot())
-    for p in B.POSTS:
+    for p in GUIDES:
         a = head(f'{p["title"]} | Maxis Visa', p["excerpt"], "blog")
         url = f'https://maxis-visa.com/{p["slug"]}.html'
         ld = {"@context": "https://schema.org", "@graph": [
@@ -568,16 +571,68 @@ def build_blog():
 <section class="section"><div class="container"><div class="sec-head"><h2>Другие статьи</h2></div>{posts(related(p))}</div></section>{counter()}'''
         write(p["slug"] + ".html", a + foot())
 
-def link_articles():
-    """На каждую страницу услуги — блок со ссылкой на её статью (перед формой внизу или перед подвалом)."""
+STEM = lambda w: w[:5]
+def _words(t):
+    return {STEM(w) for w in re.findall(r"[a-zа-яё0-9]+", re.sub(r"<[^>]+>", " ", t).lower()) if len(w) >= 4}
+
+# карточка на странице услуги → раздел статьи (начало заголовка h2); остальные карточки ведут к началу статьи
+CARD_TARGETS = {
+ "bankovskie-scheta": {"Для физических лиц": "Какие бывают", "Для компаний": "Счёт для компании", "Документы": "Что проверяет", "Сопровождение": "Как помогает"},
+ "biznes-serbiya": {"DOO (ООО)": "DOO или", "ИП (предузетник)": "DOO или", "Юридический адрес": "Регистрация в APR", "Счёт для бизнеса": "Счёт компании", "ВНЖ основателя": "Бизнес и ВНЖ", "Бухгалтерия": "DOO или"},
+ "vnzh-serbiya": {"Через работу": "Единое разрешение", "Через свою компанию": "Основные основания", "Через недвижимость": "Основные основания", "Воссоединение семьи": "Основные основания", "ВНЖ на срок до 3 лет": "Сроки", "ПМЖ через 3 года": "ПМЖ"},
+ "vnzh-franciya": {"Сразу на 4 года": "Passeport Talent", "Переезд всей семьёй": "Passeport Talent", "Право на работу": "Passeport Talent"},
+ "vnzh-germaniya": {"*": "Основные основания"},
+ "vnzh-italiya": {"*": "Основные основания"},
+ "vnzh-portugaliya": {"Финансово независимые": "D7", "Цифровые кочевники": "D8"},
+ "vnzh-ssha": {"Действующий бизнес": "Кому подходит", "Руководящий опыт": "Кому подходит", "Офис в США": "Этап 1"},
+}
+
+def embed_articles():
+    """Статья — прямо на странице услуги (раздел #statya). Карточки на странице ведут к нужному разделу статьи.
+    Старые адреса статей перенаправляются на страницы услуг (site/_redirects)."""
+    redirects = []
     for a in ARTICLES:
         f = os.path.join(OUT, a["service"] + ".html")
         h = open(f, encoding="utf-8").read()
-        block = article_cta(a)
-        mark = '<section class="section" id="form">'
-        h = h.replace(mark, block + mark, 1) if mark in h else h.replace("</main>\n<footer", block + "</main>\n<footer", 1)
-        assert a["slug"] in h, a["service"]
+        # разделы статьи с якорями
+        heads = []
+        def anchor(m):
+            heads.append(m.group(1)); return f'<h2 id="statya-{len(heads)}">{m.group(1)}</h2>'
+        body = re.sub(r"<h2>(.*?)</h2>", anchor, a["body"])
+        toc = '<div class="toc">' + "".join(f'<a href="#statya-{i+1}">{t}</a>' for i, t in enumerate(heads)) + "</div>"
+        sec = (f'<section class="section white" id="statya"><div class="container"><div class="sec-head">{sign("✎", "Подробно")}'
+               f'<h2>{a["title"]}</h2><p class="lead">{a["excerpt"]}</p></div>{toc}<article class="article">{body}'
+               f'{note("Информация актуальна на декабрь 2026 года. Правила меняются — уточняйте детали на бесплатной консультации.")}</article></div></section>')
+        # вставка: после первого раздела, который идёт за первым экраном
+        i = h.index("</section>", h.index('<section class="hero')) + len("</section>")
+        j = h.index("</section>", i) + len("</section>")
+        h = h[:j] + sec + h[j:]
+        # карточки содержания (не «Что мы делаем», не «Другие услуги», не цены) ведут к разделу статьи
+        def link_cards_in(seg):
+            def repl(m):
+                inner = m.group(1); title = re.search(r"<h3>(.*?)</h3>", inner).group(1)
+                tmap = CARD_TARGETS.get(a["service"], {})
+                pref = tmap.get(title, tmap.get("*"))
+                k = next((n for n, t in enumerate(heads) if pref and t.startswith(pref)), None)
+                tgt = f"#statya-{k+1}" if k is not None else "#statya"
+                return f'<a class="card card-link" href="{tgt}">{inner}<span class="more">Подробнее в статье ↓</span></a>'
+            return re.sub(r'<div class="card">((?:(?!<div class="card">|class="more"|class="tariff).)*?<h3>.*?</h3>(?:<p>.*?</p>)?)</div>', repl, seg, flags=re.S)
+        parts = re.split(r'(<section class="section[^"]*"[^>]*>)', h)
+        for k in range(2, len(parts), 2):
+            seg = parts[k]
+            if 'class="card"' in seg and "statya" not in parts[k-1] and not re.search(r"<h2>(Что мы делаем|Другие услуги|Стоимость|Сколько стоит)", seg):
+                parts[k] = link_cards_in(seg)
+        h = "".join(parts)
+        url = f'https://maxis-visa.com/{a["service"]}.html'
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["excerpt"], "inLanguage": "ru",
+              "dateModified": "2026-12-16", "mainEntityOfPage": url, "url": url + "#statya",
+              "author": {"@type": "Organization", "name": "Maxis Visa", "url": "https://maxis-visa.com/"},
+              "publisher": {"@type": "Organization", "name": "Maxis Visa", "url": "https://maxis-visa.com/"}}
+        h = h.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
         open(f, "w", encoding="utf-8").write(h)
+        for old in (f'/{a["slug"]}.html', f'/{a["slug"]}'):
+            redirects.append(f'{old} /{a["service"]} 301')
+    open(os.path.join(OUT, "_redirects"), "w").write("\n".join(redirects) + "\n")
 
 def build_contacts():
     b = head("Контакты Maxis Visa — Белград", "Телефон, мессенджеры и адрес Maxis Visa в Белграде.", "kontakty")
@@ -836,6 +891,6 @@ if __name__ == "__main__":
     for v in UK: build_visa(v, "uk")
     for c in COUNTRIES: build_country(c)
     build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_group_pages(); build_404()
-    link_articles()
+    embed_articles()
     finalize()
     print(sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
