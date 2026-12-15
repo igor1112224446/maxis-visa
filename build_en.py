@@ -12,7 +12,10 @@
 с русским куском и скрипт перечислит такие тексты (их нужно перевести в i18n/en.json).
 """
 import os, re, json, sys, html, datetime
-from bs4 import BeautifulSoup, NavigableString, Tag, Comment
+try:
+    from bs4 import BeautifulSoup, NavigableString, Tag, Comment
+except ImportError:                      # на сборке Cloudflare может не быть bs4: тогда берём готовые site/en/*.html из репозитория
+    BeautifulSoup = None
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
@@ -311,6 +314,10 @@ def extract():
 
 
 def build():
+    if BeautifulSoup is None:
+        ru_pages(); sitemap(); redirects()
+        print("bs4 нет: английские страницы взяты готовыми из site/en/ (пересоберите локально, если меняли тексты)")
+        return {}
     tm = load_tm()
     os.makedirs(EN, exist_ok=True)
     for old in os.listdir(EN):
