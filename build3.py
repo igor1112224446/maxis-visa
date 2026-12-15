@@ -894,3 +894,5 @@ if __name__ == "__main__":
     embed_articles()
     finalize()
     print(sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
+    import build_en                      # английская версия /en/, переключатель RU/EN, hreflang, sitemap
+    build_en.build()

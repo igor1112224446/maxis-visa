@@ -41,6 +41,42 @@ export function replyText(direction) {
   return `Здравствуйте. Это визовый центр Maxis Visa, ${middle} Когда вам было бы удобно созвониться, чтобы обсудить детали?`;
 }
 
+// Заявка с английской версии сайта (/en/): страница помечена «[EN] » — отвечаем по-английски.
+const EN_PHRASE = {
+  "ВНЖ США: L-1A → Грин-карта EB-1C": "US residency through the L-1A visa and an EB-1C Green Card",
+  "Виза США B1/B2": "a US B1/B2 visa",
+  "Виза США F-1": "a US F-1 visa",
+  "Виза США J-1": "a US J-1 visa",
+  "Виза США H-1B": "a US H-1B visa",
+  "Виза США L-1": "a US L-1 visa",
+  "Виза США O-1": "a US O-1 visa",
+  "Виза США E-2": "a US E-2 visa",
+  "Виза США K-1": "a US K-1 visa",
+  "Германия: ВНЖ": "a residence permit in Germany",
+  "Германия: виза": "a visa to Germany",
+  "Италия: ВНЖ": "a residence permit in Italy",
+  "Италия: виза": "a visa to Italy",
+  "Франция: ВНЖ": "a residence permit in France",
+  "Франция: виза": "a visa to France",
+  "Португалия: ВНЖ": "a residence permit in Portugal",
+  "Португалия: виза": "a visa to Portugal",
+  "Гостевая виза в Великобританию": "a UK Standard Visitor visa",
+  "Рабочая виза в Великобританию": "a UK Skilled Worker visa",
+  "Сербия: ВНЖ / ПМЖ": "temporary or permanent residence in Serbia",
+  "Сербия: ИП / DOO": "registering a sole proprietorship or a DOO company in Serbia",
+  "Сербия: банковский счёт": "opening a bank account in Serbia",
+};
+
+export function isEnglish(lead) {
+  return /^\[EN\]/.test(String((lead && lead.page) || ""));
+}
+
+export function replyTextEn(direction) {
+  const what = EN_PHRASE[String(direction || "").trim()];
+  const middle = what ? `you left a request on our website about ${what}.` : "you left a request for a consultation on our website.";
+  return `Hello! This is Maxis Visa, the visa agency in Belgrade: ${middle} When would be a good time for a call to discuss the details?`;
+}
+
 // Поле «Телефон, WhatsApp или Telegram» -> куда писать.
 // Возвращает { phone: "381612120425" } или { tg: "username" } или {}.
 export function contactOf(raw) {
@@ -62,7 +98,7 @@ export function contactOf(raw) {
 
 // Готовый текст и ссылки «написать клиенту» с этим текстом.
 export function replyFor(lead) {
-  const text = replyText(lead.direction);
+  const text = isEnglish(lead) ? replyTextEn(lead.direction) : replyText(lead.direction);
   const c = contactOf(lead.phone);
   const q = encodeURIComponent(text);
   return {
