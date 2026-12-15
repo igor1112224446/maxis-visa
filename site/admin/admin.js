@@ -247,6 +247,31 @@
       .catch(function (err) { msg.textContent = err.message; });
   });
 
+  function tgLoad() {
+    var st = $("#tg-status"), box = $("#tg-chats");
+    st.textContent = "Загрузка…"; box.innerHTML = "";
+    return api("GET", "/api/telegram").then(function (d) {
+      if (!d.configured) { st.textContent = "Бот не подключён: в Worker нет токена BOT_TOKEN."; return; }
+      var bot = d.bot ? "@" + d.bot : "Бот";
+      var cur = null; (d.chats || []).forEach(function (c) { if (c.id === d.current) cur = c; });
+      st.textContent = bot + ". Заявки приходят в: " + (cur ? "«" + cur.title + "»" : d.current ? (/^-/.test(d.current) ? "группу " + d.current : "личный чат с ботом") : "никуда, чат не выбран") + ".";
+      if (d.error) { box.innerHTML = '<p class="err">' + esc(d.error) + "</p>"; return; }
+      if (!d.chats.length) { box.innerHTML = '<p class="hint">Групп пока не видно. Напишите сообщение в группе, где есть бот, и нажмите «Найти чаты» ещё раз.</p>'; return; }
+      box.innerHTML = d.chats.map(function (c) {
+        var on = c.id === d.current;
+        return '<div class="tg-chat"><span>' + esc(c.title) + "</span>" + (on ? "<b>сюда приходят заявки</b>" : '<button type="button" class="btn primary" data-tg="' + esc(c.id) + '">Присылать сюда</button>') + "</div>";
+      }).join("");
+    }).catch(function (e) { if (e.message !== "auth") st.textContent = e.message; });
+  }
+  $("#tg-find").addEventListener("click", tgLoad);
+  $("#tg-chats").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tg]"); if (!b) return;
+    b.disabled = true;
+    api("POST", "/api/telegram", { chat_id: b.dataset.tg }).then(function () { toast("Готово, бот написал в этот чат"); tgLoad(); })
+      .catch(function (err) { b.disabled = false; toast(err.message); });
+  });
+  $$('.nav[data-view="settings"]').forEach(function (n) { n.addEventListener("click", tgLoad); });
+
   // ---------- старт ----------
   setInterval(function () { if (!$("#app").hidden && $("#modal").hidden) load(); }, 60000);
   fetch("/api/me", { credentials: "same-origin" }).then(function (r) { if (r.ok) { showApp(); setView("board"); } else showLogin(); }).catch(showLogin);

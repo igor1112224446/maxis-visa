@@ -109,3 +109,4 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#FFF8E1}
   .col{flex-basis:250px}
 }
 @media (max-width:600px){.grid2,.kpis,.panels{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:110px minmax(0,1fr) 34px}}
+.tg-chats{display:grid;gap:8px;margin:10px 0}.tg-chat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee}.tg-chat b{font-weight:600;color:#2a7a3b;font-size:14px}

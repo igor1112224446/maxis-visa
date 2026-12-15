@@ -61,6 +61,13 @@
         <button class="btn primary" type="submit">Сменить пароль</button>
         <p class="hint">После смены пароля все устройства выйдут из CRM.</p>
       </form>
+      <div class="panel" id="tg-panel">
+        <h2>Уведомления в Telegram</h2>
+        <p class="hint" id="tg-status">Загрузка…</p>
+        <p class="hint">Чтобы заявки приходили в группу: добавьте бота в группу, напишите там любое сообщение и нажмите «Найти чаты».</p>
+        <div id="tg-chats" class="tg-chats"></div>
+        <button type="button" class="btn" id="tg-find">Найти чаты</button>
+      </div>
       <div class="panel"><h2>Как попадают заявки</h2><p class="hint">Каждая заявка из формы на сайте автоматически появляется в колонке «Новые». Заявки из WhatsApp, Telegram и звонков добавляйте кнопкой «+ Новая заявка».</p></div>
     </section>
   </main>

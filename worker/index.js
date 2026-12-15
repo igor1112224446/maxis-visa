@@ -81,6 +81,9 @@ export class CrmStore extends DurableObject {
   }
 
   // ---- leads ----
+  getSetting(k) { const r = this.sql.exec(`SELECT v FROM settings WHERE k = ?`, k).toArray(); return r.length ? r[0].v : null; }
+  setSetting(k, v) { this.sql.exec(`INSERT OR REPLACE INTO settings (k, v) VALUES (?, ?)`, k, String(v)); return { ok: true }; }
+
   addLead(d, ip, fromSite) {
     if (fromSite && !this.hit("lead:" + ip, 3600e3, 10)) return { error: "Слишком много заявок с вашего адреса" };
     const now = Date.now();
@@ -141,8 +144,8 @@ const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
 // Уведомление о заявке в Telegram с кнопками «Ответить» (готовый текст уже вставлен).
-// Включается, если у Worker заданы BOT_TOKEN (секрет) и CHAT_ID.
-async function notifyTelegram(env, lead, id, origin) {
+// Включается, если у Worker задан BOT_TOKEN (секрет) и выбран чат: в CRM → Настройки или переменной CHAT_ID.
+async function notifyTelegram(env, lead, id, origin, chatId) {
   const c = (v, n) => String(v || "").replace(/[<>]/g, "").trim().slice(0, n);
   const rep = replyFor(lead);
   const text = "Заявка с сайта Maxis Visa №" + id + "\n" +
@@ -154,11 +157,35 @@ async function notifyTelegram(env, lead, id, origin) {
   const keyboard = [row, [{ text: "Открыть CRM", url: origin + "/admin/" }]].filter((r) => r.length);
   const send = (extra) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: env.CHAT_ID, text, ...extra }),
+    body: JSON.stringify({ chat_id: chatId, text, ...extra }),
   });
   let r = await send({ reply_markup: { inline_keyboard: keyboard } });
   if (!r.ok) r = await send({}); // если Telegram не принял кнопку — хотя бы сама заявка
   if (!r.ok) throw new Error("telegram " + r.status);
+}
+
+const tg = (env, method, params) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
+  method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(params || {}),
+}).then((r) => r.json()).catch(() => ({ ok: false, description: "нет связи с Telegram" }));
+
+async function chatFor(env, store) { return (await store.getSetting("tg_chat")) || env.CHAT_ID || ""; }
+
+// Группы, где бот недавно что-то видел (Telegram отдаёт события примерно за сутки).
+async function telegramInfo(env, store) {
+  if (!env.BOT_TOKEN) return { configured: false };
+  const me = await tg(env, "getMe");
+  const up = await tg(env, "getUpdates", { allowed_updates: ["message", "channel_post", "my_chat_member", "chat_member"] });
+  const chats = new Map();
+  for (const u of up.ok ? up.result : []) {
+    for (const k of ["message", "edited_message", "channel_post", "my_chat_member", "chat_member"]) {
+      const c = u[k] && u[k].chat;
+      if (c && c.type !== "private") chats.set(String(c.id), { id: String(c.id), title: c.title || c.username || String(c.id), type: c.type });
+    }
+  }
+  return {
+    configured: true, bot: me.ok ? me.result.username : null, current: await chatFor(env, store),
+    chats: [...chats.values()], error: up.ok ? null : up.description || "Telegram не отдал список чатов",
+  };
 }
 
 function cookie(req, name) {
@@ -192,7 +219,9 @@ export default {
       if (body.website) return json({ ok: true }); // honeypot
       const lead = { name: body.name, phone: body.phone, direction: body.visa, comment: body.message, page: body.page };
       const r = await store.addLead(lead, ip, true);
-      if (r.ok && env.BOT_TOKEN && env.CHAT_ID) ctx.waitUntil(notifyTelegram(env, lead, r.id, url.origin).catch(() => {}));
+      if (r.ok && env.BOT_TOKEN) {
+        ctx.waitUntil(chatFor(env, store).then((chat) => chat && notifyTelegram(env, lead, r.id, url.origin, chat)).catch(() => {}));
+      }
       return json(r, r.error ? 429 : 200);
     }
 
@@ -215,6 +244,16 @@ export default {
     if (path === "/api/password" && method === "POST") {
       const r = await store.changePassword(body.old, body.new, passHash);
       return json(r, r.error ? 400 : 200);
+    }
+    if (path === "/api/telegram" && method === "GET") return json(await telegramInfo(env, store));
+    if (path === "/api/telegram" && method === "POST") {
+      if (!env.BOT_TOKEN) return json({ error: "Бот не подключён" }, 400);
+      const chat = clip(body.chat_id, 40);
+      if (!/^-?\d{3,20}$/.test(chat)) return json({ error: "Неверный номер чата" }, 400);
+      const t = await tg(env, "sendMessage", { chat_id: chat, text: "Готово: заявки с сайта Maxis Visa будут приходить в этот чат." });
+      if (!t.ok) return json({ error: "Telegram не отправил сообщение в этот чат: " + (t.description || "ошибка") }, 400);
+      await store.setSetting("tg_chat", chat);
+      return json({ ok: true, current: chat });
     }
     if (path === "/api/leads" && method === "GET") {
       const d = await store.list();
