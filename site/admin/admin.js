@@ -196,7 +196,13 @@
       el.value = v == null ? "" : v;
     });
     var digits = l && l.phone ? l.phone.replace(/[^\d]/g, "") : "";
-    $("#quick").innerHTML = digits ? '<a class="q-wa" target="_blank" rel="noopener" href="https://wa.me/' + digits + '">WhatsApp</a><a class="q-tg" target="_blank" rel="noopener" href="https://t.me/+' + digits + '">Telegram</a><a class="q-call" href="tel:+' + digits + '">Позвонить</a>' : "";
+    var rep = l && l.reply;
+    var wa = rep ? rep.wa : (digits ? "https://wa.me/" + digits : ""), tg = rep ? rep.tg : (digits ? "https://t.me/+" + digits : "");
+    $("#quick").innerHTML = (wa ? '<a class="q-wa" target="_blank" rel="noopener" href="' + esc(wa) + '">' + (rep ? "Ответить в WhatsApp" : "WhatsApp") + '</a>' : "") +
+      (tg ? '<a class="q-tg" target="_blank" rel="noopener" href="' + esc(tg) + '">' + (rep ? "Ответить в Telegram" : "Telegram") + '</a>' : "") +
+      (digits ? '<a class="q-call" href="tel:+' + digits + '">Позвонить</a>' : "");
+    $("#reply-box").hidden = !rep;
+    $("#reply-text").textContent = rep ? rep.text : "";
     $("#notes-box").hidden = !l;
     $("#del").hidden = !l;
     $("#notes").innerHTML = l ? l.notes.map(function (n) { return "<li><small>" + esc(fmtDate(n.at)) + "</small>" + esc(n.text) + "</li>"; }).join("") : "";
@@ -226,6 +232,11 @@
     var t = $("#note-text").value.trim(); if (!t || !state.editing) return;
     var id = state.editing;
     api("POST", "/api/leads/" + id + "/notes", { text: t }).then(function () { $("#note-text").value = ""; return load(); }).then(function () { openCard(id); }).catch(function (err) { toast(err.message); });
+  });
+  $("#reply-copy").addEventListener("click", function () {
+    var t = $("#reply-text").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Текст скопирован"); })
+      .catch(function () { var r = document.createRange(); r.selectNodeContents($("#reply-text")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Выделено, нажмите Ctrl+C"); });
   });
   $("#note-text").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("#note-btn").click(); } });
 

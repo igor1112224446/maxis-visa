@@ -1,6 +1,7 @@
 // Maxis Visa — Worker: сайт (статические файлы) + CRM API.
 // Данные хранятся в Durable Object на SQLite (CrmStore), один экземпляр "main".
 import { DurableObject } from "cloudflare:workers";
+import { replyFor } from "./reply.js";
 
 const STAGES = ["new", "consult", "contract", "docs", "submit", "done", "lost"];
 const FIELDS = ["name", "phone", "email", "direction", "citizenship", "source", "amount", "manager", "next_date", "comment"];
@@ -139,13 +140,34 @@ export class CrmStore extends DurableObject {
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
+// Уведомление о заявке в Telegram с кнопками «Ответить» (готовый текст уже вставлен).
+// Включается, если у Worker заданы BOT_TOKEN (секрет) и CHAT_ID.
+async function notifyTelegram(env, lead, id, origin) {
+  const c = (v, n) => String(v || "").replace(/[<>]/g, "").trim().slice(0, n);
+  const rep = replyFor(lead);
+  const text = "Заявка с сайта Maxis Visa №" + id + "\n" +
+    `Имя: ${c(lead.name, 120)}\nКонтакт: ${c(lead.phone, 60)}\nНаправление: ${c(lead.direction, 160) || "не выбрано"}\n` +
+    `Страница: ${c(lead.page, 200)}\n\nОтвет клиенту:\n${rep.text}`;
+  const row = [];
+  if (rep.wa) row.push({ text: "Ответить в WhatsApp", url: rep.wa });
+  if (rep.tg) row.push({ text: "Ответить в Telegram", url: rep.tg });
+  const keyboard = [row, [{ text: "Открыть CRM", url: origin + "/admin/" }]].filter((r) => r.length);
+  const send = (extra) => fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ chat_id: env.CHAT_ID, text, ...extra }),
+  });
+  let r = await send({ reply_markup: { inline_keyboard: keyboard } });
+  if (!r.ok) r = await send({}); // если Telegram не принял кнопку — хотя бы сама заявка
+  if (!r.ok) throw new Error("telegram " + r.status);
+}
+
 function cookie(req, name) {
   const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + name + "=([^;]+)"));
   return m ? m[1] : "";
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
 
@@ -168,7 +190,9 @@ export default {
     // ---- публичное: заявка с сайта ----
     if (path === "/api/lead" && method === "POST") {
       if (body.website) return json({ ok: true }); // honeypot
-      const r = await store.addLead({ name: body.name, phone: body.phone, direction: body.visa, comment: body.message, page: body.page }, ip, true);
+      const lead = { name: body.name, phone: body.phone, direction: body.visa, comment: body.message, page: body.page };
+      const r = await store.addLead(lead, ip, true);
+      if (r.ok && env.BOT_TOKEN && env.CHAT_ID) ctx.waitUntil(notifyTelegram(env, lead, r.id, url.origin).catch(() => {}));
       return json(r, r.error ? 429 : 200);
     }
 
@@ -192,7 +216,11 @@ export default {
       const r = await store.changePassword(body.old, body.new, passHash);
       return json(r, r.error ? 400 : 200);
     }
-    if (path === "/api/leads" && method === "GET") return json(await store.list());
+    if (path === "/api/leads" && method === "GET") {
+      const d = await store.list();
+      for (const l of d.leads) l.reply = replyFor(l);
+      return json(d);
+    }
     if (path === "/api/leads" && method === "POST") return json(await store.addLead(body, ip, false));
 
     const m = path.match(/^\/api\/leads\/(\d+)(\/notes)?$/);
