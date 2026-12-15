@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Maxis Visa — сайт в концепции «Терминал BEG». Запуск: python3 build3.py"""
-import os, html, shutil, glob, re, datetime
+import os, html, shutil, glob, re, datetime, json
 import build as B                      # данные: визы США, UK, страны, блог, контакты, иконки
 from countries import COUNTRIES
+import articles as A               # статьи к страницам услуг
 
 OUT = B.OUT
 C = B.C
@@ -319,8 +320,31 @@ def crew():
 <blockquote>«Мы берём на себя всю бумажную работу и честно говорим о шансах ещё до оплаты.»</blockquote>
 <div class="ctas"><a href="#form" class="btn btn-primary">Записаться на консультацию</a><a href="o-kompanii.html" class="btn btn-ghost">О компании</a></div></div></div></section>'''
 
-def posts():
-    return '<div class="grid g3">' + "".join(f'''<a class="post" href="{p["slug"]}.html"><div class="post-top"><b>{p["label"]}</b><span>{p["tag"].upper()}</span></div><div class="post-body"><small>{p["tag"]}</small><h3>{p["title"]}</h3><p>{p["excerpt"]}</p><span class="more">Читать →</span></div></a>''' for p in B.POSTS) + "</div>"
+GUIDES = list(B.POSTS)                    # общие статьи о визах
+ARTICLES = A.ARTICLES                     # статьи к страницам услуг (поле "service")
+B.POSTS = GUIDES + ARTICLES
+ART_BY_SERVICE = {a["service"]: a for a in ARTICLES}
+BLOG_GROUPS = [("Общее о визах", lambda p: p in GUIDES), ("США", lambda p: p.get("tag") in ("США", "ВНЖ")),
+               ("Великобритания", lambda p: p.get("tag") == "Великобритания"),
+               ("Европа", lambda p: p.get("tag") in ("Германия", "Италия", "Франция", "Португалия")),
+               ("Сербия", lambda p: p.get("tag") == "Сербия")]
+
+def posts(items=None):
+    items = GUIDES[:3] if items is None else items
+    return '<div class="grid g3">' + "".join(f'''<a class="post" href="{p["slug"]}.html"><div class="post-top"><b>{p["label"]}</b><span>{p["tag"].upper()}</span></div><div class="post-body"><small>{p["tag"]}</small><h3>{p["title"]}</h3><p>{p["excerpt"]}</p><span class="more">Читать →</span></div></a>''' for p in items) + "</div>"
+
+def related(p, n=3):
+    """Другие статьи: сначала той же группы, затем общие."""
+    grp = next((f for _, f in BLOG_GROUPS if f(p)), None)
+    same = [x for x in B.POSTS if x is not p and grp and grp(x)]
+    rest = [x for x in GUIDES if x is not p and x not in same]
+    return (same + rest)[:n]
+
+def article_cta(a):
+    """Блок на странице услуги со ссылкой на статью."""
+    return (f'<section class="section white"><div class="container"><div class="sec-head">{sign("✎", "Статья")}<h2>Подробно об этой услуге</h2>'
+            f'<p class="lead">Требования, документы, сроки, госпошлины и частые причины отказа — по официальным источникам.</p></div>'
+            f'{posts([a])}</div></section>')
 
 def note(text, icon="info", first=False):
     return f'<div class="note{" first" if first else ""}">{ic(icon)}<span>{text}</span></div>'
@@ -516,16 +540,44 @@ def build_faq_page():
     write("faq.html", b + foot())
 
 def build_blog():
-    b = head("Блог Maxis Visa — полезное о визах", "Статьи о визах: типы виз в США, собеседование в Белграде, анкета DS-160.", "blog")
-    b += hero("Блог", sign("✎", "Блог"), "Полезное <em>о визах</em>", "Правила, документы и собеседования — простым языком.", "", single=True)
-    b += f'<section class="section"><div class="container">{posts()}</div></section>{counter()}'
+    b = head("Блог Maxis Visa — полезное о визах и ВНЖ", "Статьи о визах и ВНЖ: США, Великобритания, Германия, Италия, Франция, Португалия и Сербия — требования, документы, сроки и сборы.", "blog")
+    b += hero("Блог", sign("✎", "Блог"), "Полезное <em>о визах и ВНЖ</em>", "Правила, документы и сроки по каждой нашей услуге — простым языком и по официальным источникам.", "", single=True)
+    for i, (name, f) in enumerate(BLOG_GROUPS):
+        items = [p for p in B.POSTS if f(p)]
+        if items:
+            b += f'<section class="section{" white" if i % 2 else ""}"><div class="container"><div class="sec-head"><h2>{name}</h2></div>{posts(items)}</div></section>'
+    b += counter()
     write("blog.html", b + foot())
     for p in B.POSTS:
         a = head(f'{p["title"]} | Maxis Visa', p["excerpt"], "blog")
+        url = f'https://maxis-visa.com/{p["slug"]}.html'
+        ld = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Article", "headline": p["title"], "description": p["excerpt"], "inLanguage": "ru", "dateModified": "2026-12-16",
+             "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "Maxis Visa", "url": "https://maxis-visa.com/"},
+             "publisher": {"@type": "Organization", "name": "Maxis Visa", "url": "https://maxis-visa.com/"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://maxis-visa.com/"},
+                {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://maxis-visa.com/blog.html"},
+                {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]}
+        a = a.replace("</head>", '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>", 1)
         a += hero('<a href="blog.html">Блог</a>', sign("✎", p["tag"]), p["title"], p["excerpt"], "", single=True)
-        a += f'''<section class="section white"><div class="container"><article class="article">{p["body"]}{note("Информация актуальна на декабрь 2026 года. Правила меняются — уточняйте детали на консультации.")}</article></div></section>
-<section class="section"><div class="container"><div class="sec-head"><h2>Другие статьи</h2></div>{posts()}</div></section>{counter()}'''
+        svc = ""
+        if p.get("service"):
+            svc = note(f'<b>{p["service_name"]}.</b> Цены, состав услуги и бесплатная консультация — на странице <a href="{p["service"]}.html">{p["service_name"]}</a>.', "info", True)
+        a += f'''<section class="section white"><div class="container"><article class="article">{svc}{p["body"]}{note("Информация актуальна на декабрь 2026 года. Правила меняются — уточняйте детали на консультации.")}</article></div></section>
+<section class="section"><div class="container"><div class="sec-head"><h2>Другие статьи</h2></div>{posts(related(p))}</div></section>{counter()}'''
         write(p["slug"] + ".html", a + foot())
+
+def link_articles():
+    """На каждую страницу услуги — блок со ссылкой на её статью (перед формой внизу или перед подвалом)."""
+    for a in ARTICLES:
+        f = os.path.join(OUT, a["service"] + ".html")
+        h = open(f, encoding="utf-8").read()
+        block = article_cta(a)
+        mark = '<section class="section" id="form">'
+        h = h.replace(mark, block + mark, 1) if mark in h else h.replace("</main>\n<footer", block + "</main>\n<footer", 1)
+        assert a["slug"] in h, a["service"]
+        open(f, "w", encoding="utf-8").write(h)
 
 def build_contacts():
     b = head("Контакты Maxis Visa — Белград", "Телефон, мессенджеры и адрес Maxis Visa в Белграде.", "kontakty")
@@ -784,5 +836,6 @@ if __name__ == "__main__":
     for v in UK: build_visa(v, "uk")
     for c in COUNTRIES: build_country(c)
     build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_group_pages(); build_404()
+    link_articles()
     finalize()
     print(sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
