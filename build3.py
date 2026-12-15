@@ -181,7 +181,7 @@ def head(title, desc, active=""):
 <body data-wa="{C['wa']}">
 <div class="strip"><div class="container">
  <div class="l"><span>ВИЗОВЫЙ ЦЕНТР · БЕЛГРАД</span><span>{C['hours']}</span></div>
- <div class="r"><span>Белград <b class="clock js-clock">--:--</b></span><a href="tel:{C['phone_href']}">{C['phone']}</a>
+ <div class="r"><span>Белград <b class="clock js-clock">--:--</b></span><a href="tel:{C['phone2_href']}">{C['phone2']}</a>
  <div class="msg"><a href="https://t.me/{C['tg']}" aria-label="Telegram">{TG}</a><a href="https://wa.me/{C['wa']}" aria-label="WhatsApp">{WA}</a><a href="viber://chat?number=%2B{C['wa']}" aria-label="Viber">{VB}</a></div></div>
 </div></div>
 <header class="site"><div class="container">
@@ -207,7 +207,7 @@ def foot():
    <p style="margin-top:16px">Визовое направление {C['company']}. Визы и ВНЖ в США, Германию, Италию, Францию и Португалию, визы в Великобританию.</p></div>
   <div><h4>США</h4><a href="vnzh-ssha.html">ВНЖ: L-1A → EB-1C</a>{"".join(f'<a href="{v["slug"]}.html">Виза {v["code"]}</a>' for v in VISAS)}</div>
   <div><h4>Европа</h4>{"".join(f'<a href="{c["slug"]}.html">{c["name"]}</a>' for c in COUNTRIES)}{"".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK)}<a href="evropa.html">Все страны</a></div>
-  <div><h4>Контакты</h4><a href="tel:{C['phone_href']}">{C['phone']}</a><a href="mailto:{C['email']}">{C['email']}</a><a href="https://t.me/{C['tg']}">Telegram @{C['tg']}</a><a href="ceny.html">Цены</a><a href="faq.html">Вопросы и ответы</a><a href="garantii.html">Гарантии</a><a href="o-kompanii.html">О компании</a><a href="blog.html">Блог</a></div>
+  <div><h4>Контакты</h4><a href="tel:{C['phone2_href']}">{C['phone2']}</a><a href="tel:{C['phone_href']}">{C['phone']}</a><a href="mailto:{C['email']}">{C['email']}</a><a href="https://t.me/{C['tg']}">Telegram @{C['tg']}</a><a href="ceny.html">Цены</a><a href="faq.html">Вопросы и ответы</a><a href="garantii.html">Гарантии</a><a href="o-kompanii.html">О компании</a><a href="blog.html">Блог</a></div>
  </div>
  <div class="fb"><span>© 2026 Maxis Visa · {C['company']}</span><span><a href="politika.html">Политика конфиденциальности</a><a href="politika.html#cookie">Cookie</a></span></div>
  <p class="disclaimer">Maxis Visa — частная консалтинговая компания и не является представителем посольств, консульств, визовых центров и миграционных служб. Решение о выдаче визы или вида на жительство принимает только уполномоченный государственный орган. Государственные сборы оплачиваются заявителем отдельно.</p>
@@ -225,6 +225,7 @@ def options(selected=""):
         o.append(f'<option{" selected" if selected==c["region"] else ""}>{c["name"]}: ВНЖ</option>')
         o.append(f'<option>{c["name"]}: виза</option>')
     o += [f'<option{" selected" if selected==v["code"] else ""}>{v["name"]}</option>' for v in UK]
+    o += ["<option>Сербия: ВНЖ / ПМЖ</option>", "<option>Сербия: ИП / DOO</option>", "<option>Сербия: банковский счёт</option>"]
     o.append("<option>Не знаю, нужна консультация</option>")
     return "".join(o)
 
@@ -241,7 +242,7 @@ def form(selected="", title="Заявка на консультацию", fid=""
 def counter(selected=""):
     return f'''<section class="section" id="form"><div class="container"><div class="counter">
 <div><span class="sign"><b>✓</b>Бесплатная консультация</span><h2>Подберём визу или ВНЖ за 15 минут</h2><p>Расскажите, в какую страну и зачем едете, — назовём подходящую визу или программу ВНЖ, сроки и стоимость. Консультация бесплатная.</p>
-<div class="alt"><a href="https://wa.me/{C['wa']}">{WA}WhatsApp</a><a href="https://t.me/{C['tg']}">{TG}Telegram</a><a href="tel:{C['phone_href']}">{C['phone']}</a></div></div>
+<div class="alt"><a href="https://wa.me/{C['wa']}">{WA}WhatsApp</a><a href="https://t.me/{C['tg']}">{TG}Telegram</a><a href="tel:{C['phone2_href']}">{C['phone2']}</a></div></div>
 {form(selected)}</div></div></section>'''
 
 def sign(letter, text, icon=None):
@@ -495,7 +496,7 @@ def build_about():
 {crew()}
 <section class="section"><div class="container"><div class="sec-head">{sign("i", "Сервис")}<h2>Почему выбирают нас</h2></div>{cards(WHY)}</div></section>
 <section class="section white"><div class="container"><div class="sec-head">{sign("M", "Maxis Group")}<h2>Другие услуги группы</h2></div>
-{cards([("building","ВНЖ и ПМЖ в Сербии","Вид на жительство и постоянное проживание под ключ."),("briefcase","ИП и DOO","Регистрация бизнеса в Сербии и юридический адрес."),("wallet","Банковские счета","Для физических лиц и компаний."),("map","Недвижимость","Аренда и покупка квартир в Белграде."),("plane","Визы","США, Великобритания, страны Шенгена."),("passport","ВНЖ за рубежом","США, Германия, Италия, Франция, Португалия.")])}</div></section>
+{link_cards(GROUP_SERVICES)}</div></section>
 {counter()}'''
     write("o-kompanii.html", b + foot())
 
@@ -530,6 +531,7 @@ def build_contacts():
     b = head("Контакты Maxis Visa — Белград", "Телефон, мессенджеры и адрес Maxis Visa в Белграде.", "kontakty")
     b += hero("Контакты", sign("i", "Справочная"), "Справочная <em>терминала</em>", "Отвечаем в мессенджерах и по телефону. Консультация — онлайн или в офисе в Белграде.", f'<div>{form(fid="form")}</div>')
     b += f'''<section class="section white"><div class="container split"><div class="card">
+<div class="ci"><div class="ico">{ic("phone")}</div><div><b><a href="tel:{C['phone2_href']}" style="text-decoration:none">{C['phone2']}</a></b><span>Мобильный телефон в Сербии</span></div></div>
 <div class="ci"><div class="ico">{ic("phone")}</div><div><b><a href="tel:{C['phone_href']}" style="text-decoration:none">{C['phone']}</a></b><span>Телефон, WhatsApp, Viber</span></div></div>
 <div class="ci"><div class="ico">{ic("send")}</div><div><b><a href="https://t.me/{C['tg']}" style="text-decoration:none">@{C['tg']}</a></b><span>Telegram</span></div></div>
 <div class="ci"><div class="ico">{ic("mail")}</div><div><b><a href="mailto:{C['email']}" style="text-decoration:none">{C['email']}</a></b><span>Почта</span></div></div>
@@ -737,6 +739,7 @@ def build_contacts():
     b = head("Контакты Maxis Visa — визовый центр в Белграде", "Телефон, мессенджеры и адрес визового центра Maxis Visa в Белграде.", "kontakty")
     b += hero("Контакты", sign("i", "Контакты"), "Контакты <em>визового центра</em>", "Отвечаем в мессенджерах и по телефону. Консультация — онлайн или в офисе в Белграде.", f'<div>{form(fid="form")}</div>')
     b += f'''<section class="section white"><div class="container split"><div class="card">
+<div class="ci"><div class="ico">{ic("phone")}</div><div><b><a href="tel:{C['phone2_href']}" style="text-decoration:none">{C['phone2']}</a></b><span>Мобильный телефон в Сербии</span></div></div>
 <div class="ci"><div class="ico">{ic("phone")}</div><div><b><a href="tel:{C['phone_href']}" style="text-decoration:none">{C['phone']}</a></b><span>Телефон, WhatsApp, Viber</span></div></div>
 <div class="ci"><div class="ico">{ic("send")}</div><div><b><a href="https://t.me/{C['tg']}" style="text-decoration:none">@{C['tg']}</a></b><span>Telegram</span></div></div>
 <div class="ci"><div class="ico">{ic("mail")}</div><div><b><a href="mailto:{C['email']}" style="text-decoration:none">{C['email']}</a></b><span>Почта</span></div></div>
@@ -771,11 +774,15 @@ def finalize(domain="https://maxis-visa.com"):
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: {domain}/sitemap.xml\n")
 
+import group_pages as GP
+GROUP_SERVICES = GP.GROUP_SERVICES
+link_cards, build_group_pages = GP.setup(globals())
+
 if __name__ == "__main__":
     build_index(); build_us_hub(); build_us_vnzh()
     for v in VISAS: build_visa(v, "us")
     for v in UK: build_visa(v, "uk")
     for c in COUNTRIES: build_country(c)
-    build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_404()
+    build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_group_pages(); build_404()
     finalize()
     print(sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
