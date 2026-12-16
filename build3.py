@@ -102,6 +102,7 @@ FLIGHTS = [  # главное табло: страна, услуга, тип, ц
  ("IT", "Италия", "ВНЖ: Residenza Elettiva, бизнес", "vnzh", "от 5 000 €", "vnzh-italiya.html"),
  ("FR", "Франция", "ВНЖ: Passeport Talent на 4 года", "vnzh", "от 8 000 €", "vnzh-franciya.html"),
  ("PT", "Португалия", "ВНЖ: D7, D8 Digital Nomad", "vnzh", "от 5 600 €", "vnzh-portugaliya.html"),
+ ("RS", "Сербия", "ВНЖ, виза талантов, ИП и DOO, счёт", "vnzh", "по запросу", "serbiya.html"),
  ("GB", "Великобритания", "Гостевая и рабочая виза", "visa", "по запросу", "uk-turisticheskaya.html"),
  ("EU", "Шенген", "Туристическая виза C", "visa", "по запросу", "evropa.html#vizy"),
 ]
@@ -158,6 +159,7 @@ def nav_eu():
     out += '<a href="evropa.html"><span class="gate-chip">EU</span><div><b>Все страны Европы</b><span class="s">Сравнение стран и шенгенские визы</span></div></a>'
     return out
 
+RS_FLAG = '<svg class="rs-flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#C6363C"/><rect y="4" width="18" height="4" fill="#0C4076"/><rect y="8" width="18" height="4" fill="#fff"/></svg>'
 CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
 def head(title, desc, active=""):
@@ -166,7 +168,8 @@ def head(title, desc, active=""):
     mob = ('<a href="index.html">Главная</a><a href="vizy-ssha.html">США: визы и ВНЖ</a><div class="sub"><a href="vnzh-ssha.html">ВНЖ США: L-1A → EB-1C</a>'
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '</div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
            + "".join(f'<a href="{c["slug"]}.html">{c["name"]}: визы и ВНЖ</a>' for c in COUNTRIES)
-           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
+           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="serbiya.html">Сербия: ВНЖ, бизнес, банк</a><div class="sub">'
+           + "".join(f'<a href="{x[3]}">{x[1]}</a>' for x in GP.SERBIA) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -192,7 +195,7 @@ def head(title, desc, active=""):
   <div class="dd"><button type="button">Европа {CHEV}</button><div class="dd-menu">{nav_eu()}</div></div>
   {a("ceny.html", "Цены", "ceny")}{a("o-kompanii.html", "О компании", "about")}{a("index.html#otzyvy", "Отзывы", "otzyvy")}{a("blog.html", "Блог", "blog")}{a("kontakty.html", "Контакты", "kontakty")}
  </nav>
- <a href="#form" class="btn btn-primary btn-sm header-cta">Бесплатная консультация</a>
+ <div class="header-actions"><a href="serbiya.html" class="btn btn-dark btn-sm header-rs{" active" if active == "serbiya" else ""}">{RS_FLAG}Сербия</a><a href="#form" class="btn btn-primary btn-sm header-cta">Бесплатная консультация</a></div>
  <button class="burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
 <div class="mobile-nav">{mob}</div>
@@ -205,9 +208,10 @@ def foot():
  <div class="foot-sign"><span>MAXIS VISA</span> ВИЗОВЫЙ ЦЕНТР В БЕЛГРАДЕ · ВИЗЫ И ВНЖ В США И ЕВРОПУ</div>
  <div class="cols">
   <div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">MV</span><span>MAXIS VISA<small style="color:#8B93A1">Визовый центр · Белград</small></span></a>
-   <p style="margin-top:16px">Визовое направление {C['company']}. Визы и ВНЖ в США, Германию, Италию, Францию и Португалию, визы в Великобританию.</p></div>
+   <p style="margin-top:16px">Визовое направление {C['company']}. Визы и ВНЖ в США, Германию, Италию, Францию и Португалию, визы в Великобританию, ВНЖ и бизнес в Сербии.</p></div>
   <div><h4>США</h4><a href="vnzh-ssha.html">ВНЖ: L-1A → EB-1C</a>{"".join(f'<a href="{v["slug"]}.html">Виза {v["code"]}</a>' for v in VISAS)}<a href="test-viza-ssha.html">Тест на шансы</a></div>
   <div><h4>Европа</h4>{"".join(f'<a href="{c["slug"]}.html">{c["name"]}</a>' for c in COUNTRIES)}{"".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK)}<a href="evropa.html">Все страны</a></div>
+  <div><h4>Сербия</h4>{"".join(f'<a href="{x[3]}">{x[1]}</a>' for x in GP.SERBIA)}<a href="serbiya.html">Все услуги в Сербии</a></div>
   <div><h4>Контакты</h4><a href="tel:{C['phone2_href']}">{C['phone2']}</a><a href="tel:{C['phone_href']}">{C['phone']}</a><a href="mailto:{C['email']}">{C['email']}</a><a href="https://t.me/{C['tg']}">Telegram @{C['tg']}</a><a href="ceny.html">Цены</a><a href="faq.html">Вопросы и ответы</a><a href="garantii.html">Гарантии</a><a href="o-kompanii.html">О компании</a><a href="blog.html">Блог</a></div>
  </div>
  <div class="fb"><span>© 2026 Maxis Visa · {C['company']}</span><span><a href="politika.html">Политика конфиденциальности</a><a href="politika.html#cookie">Cookie</a></span></div>
@@ -226,7 +230,7 @@ def options(selected=""):
         o.append(f'<option{" selected" if selected==c["region"] else ""}>{c["name"]}: ВНЖ</option>')
         o.append(f'<option>{c["name"]}: виза</option>')
     o += [f'<option{" selected" if selected==v["code"] else ""}>{v["name"]}</option>' for v in UK]
-    o += ["<option>Сербия: ВНЖ / ПМЖ</option>", "<option>Сербия: ИП / DOO</option>", "<option>Сербия: банковский счёт</option>"]
+    o += [f'<option{" selected" if selected==x[6] else ""}>{x[6]}</option>' for x in GP.SERBIA]
     o.append("<option>Не знаю, нужна консультация</option>")
     return "".join(o)
 
@@ -511,7 +515,9 @@ def build_prices():
     b += f'''<section class="section white"><div class="container"><div class="sec-head">{sign("A", "Гейт A · США")}<h2>США</h2></div>{table(us, ("Услуга", "Что это", "Стоимость"))}</div></section>
 <section class="section"><div class="container"><div class="sec-head">{sign("B–E", "Гейты B–E · ЕС")}<h2>Германия, Италия, Франция, Португалия</h2></div>{table(eu, ("Страна", "Услуга", "Стоимость"))}</div></section>
 <section class="section white"><div class="container"><div class="sec-head">{sign("F", "Гейт F")}<h2>Великобритания</h2></div>{table(uk + [("<b>Консультация</b>", "Подбор визы или программы, оценка шансов", "бесплатно")], ("Услуга", "Что это", "Стоимость"))}
-<p class="fine">Госпошлины для каждой страны — на её странице.</p></div></section>{counter()}'''
+<p class="fine">Госпошлины для каждой страны — на её странице.</p></div></section>
+<section class="section"><div class="container"><div class="sec-head">{sign("RS", "Сербия")}<h2>Сербия</h2></div>{table([(f'<a href="{x[3]}"><b>{x[1]}</b></a>', x[2], "по запросу") for x in GP.SERBIA], ("Услуга", "Что это", "Стоимость"))}
+<p class="fine">Цену называем после бесплатной консультации и фиксируем в договоре. Госпошлины и сборы APR оплачиваются отдельно.</p></div></section>{counter()}'''
     write("ceny.html", b + foot())
 
 def build_about():
@@ -577,9 +583,12 @@ def _words(t):
 
 # карточка на странице услуги → раздел статьи (начало заголовка h2); остальные карточки ведут к началу статьи
 CARD_TARGETS = {
- "bankovskie-scheta": {"Для физических лиц": "Какие бывают", "Для компаний": "Счёт для компании", "Документы": "Что проверяет", "Сопровождение": "Как помогает"},
+ "bankovskie-scheta": {"Для физических лиц": "Какие бывают", "Для компаний": "Счёт для компании", "Для нерезидентов": "Счёт для нерезидента", "Документы": "Что проверяет", "Проверка банка": "Что проверяет", "Сопровождение": "Как помогает"},
  "biznes-serbiya": {"DOO (ООО)": "DOO или", "ИП (предузетник)": "DOO или", "Юридический адрес": "Регистрация в APR", "Счёт для бизнеса": "Счёт компании", "ВНЖ основателя": "Бизнес и ВНЖ", "Бухгалтерия": "DOO или"},
- "vnzh-serbiya": {"Через работу": "Единое разрешение", "Через свою компанию": "Основные основания", "Через недвижимость": "Основные основания", "Воссоединение семьи": "Основные основания", "ВНЖ на срок до 3 лет": "Сроки", "ПМЖ через 3 года": "ПМЖ"},
+ "vnzh-serbiya": {"Через работу": "Единое разрешение", "Воссоединение семьи": "Основные основания", "ПМЖ через 3 года": "ПМЖ"},
+ "vnzh-nedvizhimost-serbiya": {"Собственность как основание": "Основание", "Без минимальной суммы": "Какая недвижимость", "Подтверждение права": "Документы", "ВНЖ до 3 лет": "Сроки", "ПМЖ через 3 года": "Путь к ПМЖ"},
+ "viza-talantov-serbiya": {"Особая категория": "Что это", "Признанный диплом": "Признание диплома", "Первый ВНЖ на 1 год": "Сроки", "Работа": "Работа", "Общие документы": "Документы", "Подача": "Подача"},
+ "yuridicheskiy-adres-serbiya": {"Адрес седишта": "Что такое", "Согласие собственника": "Что нужно", "Офис не обязателен": "Что такое", "Официальная почта": "Почта и проверки", "Проверки налоговой": "Почта и проверки"},
  "vnzh-franciya": {"Сразу на 4 года": "Passeport Talent", "Переезд всей семьёй": "Passeport Talent", "Право на работу": "Passeport Talent"},
  "vnzh-germaniya": {"*": "Основные основания"},
  "vnzh-italiya": {"*": "Основные основания"},
@@ -690,7 +699,8 @@ def build_index():
 '''
     b += f'''<div class="arrivals"><div class="container"><span class="arr-label">{ic("check")}ОФОРМЛЯЕМ</span><div class="arr-list">{"".join(f"<span>{x}</span>" for x in ["Туристические визы", "Рабочие визы", "Студенческие визы", "Бизнес-визы", "Шенгенские визы", "Национальные визы D", "ВНЖ", "Грин-карта"])}</div></div></div>
 <section class="section" id="strany"><div class="container"><div class="sec-head">{sign("6", "Страны")}<h2>Визы и ВНЖ по странам</h2><p class="lead">Выберите страну: для каждой оформляем и визу для поездки, и вид на жительство для переезда.</p></div>{gates_grid()}</div></section>
-<section class="section white"><div class="container"><div class="sec-head">{sign("€", "Популярные услуги")}<h2>Визы и ВНЖ с фиксированной ценой</h2><p class="lead">Цена сопровождения под ключ. Госпошлины оплачиваются отдельно.</p></div>
+<section class="section white" id="serbiya"><div class="container"><div class="sec-head row"><div>{sign("RS", "Сербия")}<h2>Услуги в Сербии</h2><p class="lead">ВНЖ и ПМЖ, виза талантов, ВНЖ через недвижимость, ИП и DOO, юридический адрес и банковские счета.</p></div><a href="serbiya.html" class="btn btn-ghost">Все услуги в Сербии</a></div>{link_cards(GP.SERBIA)}</div></section>
+<section class="section"><div class="container"><div class="sec-head">{sign("€", "Популярные услуги")}<h2>Визы и ВНЖ с фиксированной ценой</h2><p class="lead">Цена сопровождения под ключ. Госпошлины оплачиваются отдельно.</p></div>
 <div class="passes">{boarding_pass("viza-b1-b2.html", "JFK", "Нью-Йорк", "Туристическая виза в США B1/B2", "Виза", "США", "до 10 лет", "1 000 €", "за человека")}
 {boarding_pass("vnzh-ssha.html", "JFK", "Нью-Йорк", "ВНЖ США: виза L-1A → Грин-карта EB-1C", "ВНЖ", "США", "от 1 года", "$50 000", "под ключ")}
 {boarding_pass("vnzh-franciya.html", "CDG", "Париж", "ВНЖ Франции Passeport Talent", "ВНЖ", "Франция", "4 года", "13 000 €", "под ключ")}</div></div></section>

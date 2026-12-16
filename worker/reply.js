@@ -23,6 +23,9 @@ const VISA_PHRASE = {
   "Гостевая виза в Великобританию": "гостевой визы в Великобританию",
   "Рабочая виза в Великобританию": "рабочей визы в Великобританию",
   "Сербия: ВНЖ / ПМЖ": "ВНЖ или ПМЖ в Сербии",
+  "Сербия: ВНЖ через недвижимость": "ВНЖ в Сербии через недвижимость",
+  "Сербия: виза талантов": "визы талантов в Сербии",
+  "Сербия: юридический адрес": "юридического адреса в Белграде",
 };
 // Услуги, где «на получение» не подходит: полная фраза после «на».
 const OTHER_PHRASE = {
@@ -65,6 +68,9 @@ const EN_PHRASE = {
   "Сербия: ВНЖ / ПМЖ": "temporary or permanent residence in Serbia",
   "Сербия: ИП / DOO": "registering a sole proprietorship or a DOO company in Serbia",
   "Сербия: банковский счёт": "opening a bank account in Serbia",
+  "Сербия: ВНЖ через недвижимость": "a Serbian residence permit based on property ownership",
+  "Сербия: виза талантов": "a Serbian residence permit for talents",
+  "Сербия: юридический адрес": "a registered business address in Belgrade",
 };
 
 export function isEnglish(lead) {
