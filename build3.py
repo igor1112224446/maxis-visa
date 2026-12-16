@@ -166,7 +166,7 @@ def head(title, desc, active=""):
     mob = ('<a href="index.html">Главная</a><a href="vizy-ssha.html">США: визы и ВНЖ</a><div class="sub"><a href="vnzh-ssha.html">ВНЖ США: L-1A → EB-1C</a>'
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '</div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
            + "".join(f'<a href="{c["slug"]}.html">{c["name"]}: визы и ВНЖ</a>' for c in COUNTRIES)
-           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
+           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -190,7 +190,7 @@ def head(title, desc, active=""):
  <nav class="main" aria-label="Основное меню">
   <div class="dd"><button type="button">США {CHEV}</button><div class="dd-menu">{nav_us()}</div></div>
   <div class="dd"><button type="button">Европа {CHEV}</button><div class="dd-menu">{nav_eu()}</div></div>
-  {a("ceny.html", "Цены", "ceny")}{a("o-kompanii.html", "О компании", "about")}{a("blog.html", "Блог", "blog")}{a("kontakty.html", "Контакты", "kontakty")}
+  {a("ceny.html", "Цены", "ceny")}{a("o-kompanii.html", "О компании", "about")}{a("index.html#otzyvy", "Отзывы", "otzyvy")}{a("blog.html", "Блог", "blog")}{a("kontakty.html", "Контакты", "kontakty")}
  </nav>
  <a href="#form" class="btn btn-primary btn-sm header-cta">Бесплатная консультация</a>
  <button class="burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
