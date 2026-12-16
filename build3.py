@@ -315,8 +315,8 @@ def tariffs(pk):
 
 def crew():
     return f'''<section class="section white"><div class="container crew">
-<div class="badge"><img src="assets/igor-azarov.jpg" alt="Игорь Азаров, основатель Maxis Visa"><div class="badge-row"><div><small>ОСНОВАТЕЛЬ</small><b>Игорь Азаров</b></div><span class="bc" aria-hidden="true"></span></div></div>
-<div>{sign("★", "Основатель")}<h2>Игорь Азаров</h2><p class="lead">Основатель Maxis Visa и визового направления Maxis Group в Белграде.</p>
+<div class="badge"><img src="assets/igor-azarov.jpg" alt="Игорь Азаров, главный менеджер Maxis Visa"><div class="badge-row"><div><small>ГЛАВНЫЙ МЕНЕДЖЕР</small><b>Игорь Азаров</b></div><span class="bc" aria-hidden="true"></span></div></div>
+<div>{sign("★", "Главный менеджер")}<h2>Игорь Азаров</h2><p class="lead">Главный менеджер Maxis Visa и визового направления Maxis Group в Белграде.</p>
 <blockquote>«Мы берём на себя всю бумажную работу и честно говорим о шансах ещё до оплаты.»</blockquote>
 <div class="ctas"><a href="#form" class="btn btn-primary">Записаться на консультацию</a><a href="o-kompanii.html" class="btn btn-ghost">О компании</a></div></div></div></section>'''
 
@@ -515,7 +515,7 @@ def build_prices():
     write("ceny.html", b + foot())
 
 def build_about():
-    b = head("О компании Maxis Visa — терминал BEG в Белграде", "Maxis Visa — визовое направление Maxis Group d.o.o. Beograd. Основатель — Игорь Азаров.", "about")
+    b = head("О компании Maxis Visa — терминал BEG в Белграде", "Maxis Visa — визовое направление Maxis Group d.o.o. Beograd. Главный менеджер — Игорь Азаров.", "about")
     b += hero("О компании", sign("BEG", "О терминале"), "Maxis Visa — <em>терминал</em> в Белграде",
               f"Визовое направление {C['company']}. Помогаем гражданам разных стран получить визы и вид на жительство в США и Европе.", "", single=True)
     b += f'''<section class="section white"><div class="container"><div class="stats">
@@ -871,7 +871,7 @@ def finalize(domain="https://maxis-visa.com"):
                 f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n<meta property="og:image" content="{domain}/assets/igor-azarov.jpg">\n<meta property="og:locale" content="ru_RU">\n')
         if f == "index.html":
             tags += ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Maxis Visa","url":"' + domain +
-                     '","description":"Визы и ВНЖ в США и Европу","address":{"@type":"PostalAddress","addressLocality":"Beograd","addressCountry":"RS"},"founder":{"@type":"Person","name":"Игорь Азаров"},"parentOrganization":{"@type":"Organization","name":"Maxis Group d.o.o. Beograd"}}</script>\n')
+                     '","description":"Визы и ВНЖ в США и Европу","address":{"@type":"PostalAddress","addressLocality":"Beograd","addressCountry":"RS"},"employee":{"@type":"Person","name":"Игорь Азаров","jobTitle":"Главный менеджер"},"parentOrganization":{"@type":"Organization","name":"Maxis Group d.o.o. Beograd"}}</script>\n')
         open(p, "w", encoding="utf-8").write(h.replace("</head>", tags + "</head>", 1))
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
