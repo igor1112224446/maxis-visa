@@ -2128,5 +2128,15 @@
  "Это официальное название?": "Is this the official name?",
  "Юридический <1>адрес</1> в Белграде": "Registered <1>address</1> in Belgrade",
  "Юридический адрес для компании и ИП в Белграде | Maxis Group": "Registered address for companies and sole traders in Belgrade | Maxis Group",
- "Юридический адрес компании в Сербии: что нужно для APR и что проверяет налоговая": "Registered company address in Serbia: what the APR needs and what the tax office checks"
+ "Юридический адрес компании в Сербии: что нужно для APR и что проверяет налоговая": "Registered company address in Serbia: what the APR needs and what the tax office checks",
+ "<1>ВНЖ и ПМЖ в Сербии</1><2>Работа, бизнес, семья. ПМЖ через 3 года</2>": "<1>Residence and permanent residence in Serbia</1><2>Work, business, family. Permanent residence after 3 years</2>",
+ "ДОМ": "HOME",
+ "<1>ВНЖ через недвижимость</1><2>Своя квартира или дом как основание</2>": "<1>Residency through property</1><2>Your own apartment or house as grounds</2>",
+ "<1>Виза талантов</1><2>ВНЖ по признанному диплому</2>": "<1>Talent visa</1><2>Residency with a recognised degree</2>",
+ "<1>ИП и DOO</1><2>Регистрация бизнеса в APR</2>": "<1>Sole trader and DOO</1><2>Business registration with the APR</2>",
+ "<1>Юридический адрес</1><2>Адрес компании в Белграде</2>": "<1>Registered address</1><2>A company address in Belgrade</2>",
+ "<1>Банковские счета</1><2>Для частных лиц и компаний</2>": "<1>Bank accounts</1><2>For individuals and companies</2>",
+ "<1>Недвижимость в Белграде</1><2>Аренда и покупка квартир</2>": "<1>Property in Belgrade</1><2>Renting and buying apartments</2>",
+ "<1>Все услуги в Сербии</1><2>ВНЖ, бизнес, адрес и банк в одном месте</2>": "<1>All services in Serbia</1><2>Residency, business, address and bank in one place</2>",
+ "<1>ВНЖ и ПМЖ в Сербии</1><2>ВНЖ через недвижимость</2><3>Виза талантов</3><4>ИП и DOO</4><5>Юридический адрес</5><6>Банковские счета</6><7>Недвижимость в Белграде</7>": "<1>Residence and permanent residence in Serbia</1><2>Residency through property</2><3>Talent visa</3><4>Sole trader and DOO</4><5>Registered address</5><6>Bank accounts</6><7>Property in Belgrade</7>"
 }

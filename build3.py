@@ -159,7 +159,6 @@ def nav_eu():
     out += '<a href="evropa.html"><span class="gate-chip">EU</span><div><b>Все страны Европы</b><span class="s">Сравнение стран и шенгенские визы</span></div></a>'
     return out
 
-RS_FLAG = '<svg class="rs-flag" viewBox="0 0 18 12" aria-hidden="true"><rect width="18" height="4" fill="#C6363C"/><rect y="4" width="18" height="4" fill="#0C4076"/><rect y="8" width="18" height="4" fill="#fff"/></svg>'
 CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
 def head(title, desc, active=""):
@@ -169,7 +168,7 @@ def head(title, desc, active=""):
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '</div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
            + "".join(f'<a href="{c["slug"]}.html">{c["name"]}: визы и ВНЖ</a>' for c in COUNTRIES)
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="serbiya.html">Сербия: ВНЖ, бизнес, банк</a><div class="sub">'
-           + "".join(f'<a href="{x[3]}">{x[1]}</a>' for x in GP.SERBIA) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
+           + "".join(f'<a href="{x[3]}">{x[1]}</a>' for x in GP.SERBIA) + '<a href="https://maxisgroup-serbia.com/" target="_blank" rel="noopener">Недвижимость в Белграде</a></div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
     return f'''<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -193,9 +192,10 @@ def head(title, desc, active=""):
  <nav class="main" aria-label="Основное меню">
   <div class="dd"><button type="button">США {CHEV}</button><div class="dd-menu">{nav_us()}</div></div>
   <div class="dd"><button type="button">Европа {CHEV}</button><div class="dd-menu">{nav_eu()}</div></div>
+  <div class="dd"><button type="button"{" class=\"active\"" if active == "serbiya" else ""}>Сербия {CHEV}</button><div class="dd-menu">{GP.nav_serbia()}</div></div>
   {a("ceny.html", "Цены", "ceny")}{a("o-kompanii.html", "О компании", "about")}{a("index.html#otzyvy", "Отзывы", "otzyvy")}{a("blog.html", "Блог", "blog")}{a("kontakty.html", "Контакты", "kontakty")}
  </nav>
- <div class="header-actions"><a href="serbiya.html" class="btn btn-dark btn-sm header-rs{" active" if active == "serbiya" else ""}">{RS_FLAG}Сербия</a><a href="#form" class="btn btn-primary btn-sm header-cta">Бесплатная консультация</a></div>
+ <a href="#form" class="btn btn-primary btn-sm header-cta">Бесплатная консультация</a>
  <button class="burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
 <div class="mobile-nav">{mob}</div>

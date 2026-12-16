@@ -28,7 +28,8 @@ def nav_serbia():
     """Выпадающее меню «Сербия» в шапке."""
     out = "".join(f'<a href="{href}"><span class="gate-chip">{code}</span><div><b>{t}</b><span class="s">{sub}</span></div></a>'
                   for _, t, _, href, code, sub, _ in SERBIA)
-    return out + '<a href="serbiya.html" class="dd-all"><span class="gate-chip">RS</span><div><b>Все услуги в Сербии</b><span class="s">ВНЖ, бизнес, адрес и банк в одном месте</span></div></a>'
+    out += '<a href="https://maxisgroup-serbia.com/" target="_blank" rel="noopener"><span class="gate-chip">APT</span><div><b>Недвижимость в Белграде</b><span class="s">Аренда и покупка квартир</span></div></a>'
+    return out + '<a href="serbiya.html"><span class="gate-chip">RS</span><div><b>Все услуги в Сербии</b><span class="s">ВНЖ, бизнес, адрес и банк в одном месте</span></div></a>'
 
 
 def setup(g):
