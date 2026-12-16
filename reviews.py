@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""Отзывы клиентов Maxis Visa — блок «Отзывы» на главной и на странице «О компании».
+
+Как добавить отзыв: допишите словарь в REVIEWS и пересоберите сайт (python3 build3.py).
+Только настоящие отзывы и только с согласия клиента (имя, фото).
+
+  {
+    "name": "Ирина",                         # имя, как клиент согласился его показать
+    "service": "Виза в США B1/B2",           # услуга (подпись под именем)
+    "href": "viza-b1-b2.html",               # страница услуги (можно не указывать)
+    "text": "Текст отзыва…",                 # можно в несколько абзацев через пустую строку
+    "photo": "assets/reviews/irina.jpg",     # фото (положить в site/assets/reviews/); без фото будет буква имени
+    "name_en": "Irina",                      # для английской версии /en/
+    "service_en": "US B1/B2 visa",
+    "text_en": "Review text…",
+  },
+
+Пока список пуст, блок на сайте не показывается.
+Для предпросмотра: MAXIS_REVIEWS_PREVIEW=1 python3 build3.py — блок соберётся с карточками-образцами
+(помечены «Образец»), их нельзя выкладывать на живой сайт.
+"""
+import os, re, html
+
+REVIEWS = [
+]
+
+ON_HOME = 3          # сколько отзывов на главной; остальные — на странице «О компании»
+
+# Карточки-образцы только для предпросмотра (на живой сайт не попадают).
+SAMPLES = [
+    {"name": "Имя клиента", "service": "Виза в США B1/B2", "href": "viza-b1-b2.html", "sample": True,
+     "text": "Образец карточки. Здесь будет настоящий отзыв клиента: как прошла подача, сколько заняло время, что понравилось в работе.",
+     "name_en": "Client name", "service_en": "US B1/B2 visa",
+     "text_en": "Sample card. A real client review will go here: how the application went, how long it took, what they liked about working with us."},
+    {"name": "Имя клиента", "service": "ВНЖ Сербии", "href": "vnzh-serbiya.html", "sample": True,
+     "text": "Образец карточки с длинным текстом. Если отзыв длинный, текст внутри карточки прокручивается, а сама карточка остаётся такой же высоты, как соседние.\n\nВторой абзац отзыва. Так карточки на компьютере стоят ровным рядом, а на телефоне — друг под другом.",
+     "name_en": "Client name", "service_en": "Serbian residence permit",
+     "text_en": "Sample card with a long text. If a review is long, the text scrolls inside the card, and the card keeps the same height as the others.\n\nSecond paragraph of the review. On a computer the cards stand in an even row, and on a phone one under another."},
+    {"name": "Имя клиента", "service": "ВНЖ Германии", "href": "vnzh-germaniya.html", "sample": True,
+     "text": "Образец карточки без фото: если клиент не хочет показывать фото, вместо него будет первая буква имени.",
+     "name_en": "Client name", "service_en": "German residence permit",
+     "text_en": "Sample card without a photo: if a client doesn't want to show a photo, the first letter of the name is shown instead.", "no_photo": True},
+]
+
+QUOTE = ('<svg class="rv-q" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V21.6C0 9.8 6.2 2.6 18.6 0l2.2 5.2C13.9 7.3 10.6 11 '
+         '10.2 16.2H19V36H0zm27 0V21.6C27 9.8 33.2 2.6 45.6 0l2.2 5.2C40.9 7.3 37.6 11 37.2 16.2H46V36H27z"/></svg>')
+
+SAMPLE_PHOTO = ("data:image/svg+xml," + re.sub(r"\s+", " ", """<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'>
+<rect width='120' height='120' fill='%23E5E7EB'/><circle cx='60' cy='47' r='22' fill='%239CA3AF'/>
+<path d='M18 120c4-26 22-40 42-40s38 14 42 40z' fill='%239CA3AF'/></svg>""").strip())
+
+
+def items():
+    if REVIEWS:
+        return REVIEWS
+    return SAMPLES if os.environ.get("MAXIS_REVIEWS_PREVIEW") == "1" else []
+
+
+def _paras(text):
+    return "".join(f"<p>{html.escape(p.strip(), quote=False)}</p>" for p in re.split(r"\n\s*\n", text.strip()) if p.strip())
+
+
+def card(r):
+    e = lambda s: html.escape(s, quote=True)
+    if r.get("photo"):
+        ph = f'<img class="rv-photo" src="{e(r["photo"])}" alt="{e(r["name"])}" loading="lazy" width="112" height="112">'
+    elif r.get("sample") and not r.get("no_photo"):
+        ph = f'<img class="rv-photo" src="{SAMPLE_PHOTO}" alt="" width="112" height="112">'
+    else:
+        ph = f'<span class="rv-photo rv-ini" aria-hidden="true">{e(r["name"].strip()[:1].upper())}</span>'
+    svc = r.get("service", "")
+    if svc:
+        svc = f'<a class="rv-svc" href="{e(r["href"])}">{e(svc)}</a>' if r.get("href") else f'<span class="rv-svc">{e(svc)}</span>'
+    mark = '<span class="rv-sample">Образец</span>' if r.get("sample") else ""
+    return (f'<figure class="review{" is-sample" if r.get("sample") else ""}">{mark}{QUOTE}{ph}'
+            f'<figcaption><b>{e(r["name"])}</b>{svc}</figcaption>'
+            f'<div class="rv-text" tabindex="0">{_paras(r["text"])}</div></figure>')
+
+
+def section(sign, page="index"):
+    """HTML блока. page="index" — главная (первые ON_HOME), "about" — все отзывы."""
+    rs = items()
+    if not rs:
+        return ""
+    shown = rs[:ON_HOME] if page == "index" else rs
+    more = (f'<div style="margin-top:28px"><a href="o-kompanii.html#otzyvy" class="btn btn-ghost">Все отзывы</a></div>'
+            if page == "index" and len(rs) > ON_HOME else "")
+    return (f'<section class="section white" id="otzyvy"><div class="container"><div class="sec-head">{sign("“", "Отзывы")}'
+            f'<h2>Отзывы клиентов</h2><p class="lead">Что говорят клиенты, которые оформили визы и ВНЖ вместе с Maxis Visa.</p></div>'
+            f'<div class="reviews">{"".join(card(r) for r in shown)}</div>{more}</div></section>')
+
+
+def tm_en():
+    """Переводы для build_en.py (ключ — русский текст так, как его видит словарь: подпись карточки — <1>имя</1><2>услуга</2>)."""
+    n = lambda s: re.sub(r"\s+", " ", s).strip()
+    tm = {}
+    for r in REVIEWS + SAMPLES:
+        name, name_en = n(r["name"]), n(r.get("name_en") or r["name"])
+        svc, svc_en = n(r.get("service", "")), n(r.get("service_en") or r.get("service", ""))
+        tm[f"<1>{name}</1><2>{svc}</2>" if svc else f"<1>{name}</1>"] = f"<1>{name_en}</1><2>{svc_en}</2>" if svc else f"<1>{name_en}</1>"
+        if name_en != name:
+            tm[name] = name_en                              # alt у фото
+            tm.setdefault(name[:1].upper(), name_en[:1].upper())   # буква вместо фото
+        if r.get("text_en"):
+            ru_p = [n(p) for p in re.split(r"\n\s*\n", r["text"].strip()) if p.strip()]
+            en_p = [n(p) for p in re.split(r"\n\s*\n", r["text_en"].strip()) if p.strip()]
+            tm.update(zip(ru_p, en_p))
+    return tm

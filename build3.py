@@ -520,7 +520,7 @@ def build_about():
               f"Визовое направление {C['company']}. Помогаем гражданам разных стран получить визы и вид на жительство в США и Европе.", "", single=True)
     b += f'''<section class="section white"><div class="container"><div class="stats">
 <div class="stat"><b>6</b><span>гейтов: США, Германия, Италия, Франция, Португалия, Великобритания</span></div><div class="stat"><b>3</b><span>языка: русский, сербский, английский</span></div><div class="stat"><b>15 мин</b><span>время ответа на заявку</span></div><div class="stat"><b>0 €</b><span>стоит первая консультация</span></div></div></div></section>
-{crew()}
+{crew()}{RV.section(sign, "about")}
 <section class="section"><div class="container"><div class="sec-head">{sign("i", "Сервис")}<h2>Почему выбирают нас</h2></div>{cards(WHY)}</div></section>
 <section class="section white"><div class="container"><div class="sec-head">{sign("M", "Maxis Group")}<h2>Другие услуги группы</h2></div>
 {link_cards(GROUP_SERVICES)}</div></section>
@@ -696,7 +696,7 @@ def build_index():
 {boarding_pass("vnzh-franciya.html", "CDG", "Париж", "ВНЖ Франции Passeport Talent", "ВНЖ", "Франция", "4 года", "13 000 €", "под ключ")}</div></div></section>
 {path_section()}
 <section class="section"><div class="container"><div class="sec-head">{sign("i", "Почему мы")}<h2>Почему выбирают Maxis Visa</h2></div>{cards(WHY)}</div></section>
-{crew()}
+{crew()}{RV.section(sign, "index")}
 <section class="section"><div class="container"><div class="sec-head">{sign("?", "Вопросы")}<h2>Частые вопросы</h2></div>{faq(ALL_FAQ)}<div style="margin-top:24px"><a href="faq.html" class="btn btn-ghost">Все вопросы</a></div></div></section>
 <section class="section white"><div class="container"><div class="sec-head row"><div>{sign("✎", "Блог")}<h2>Полезное о визах</h2></div><a href="blog.html" class="btn btn-ghost">Все статьи</a></div>{posts()}</div></section>
 {counter()}'''
@@ -881,6 +881,7 @@ def finalize(domain="https://maxis-visa.com"):
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: {domain}/sitemap.xml\n")
 
+import reviews as RV
 import group_pages as GP
 GROUP_SERVICES = GP.GROUP_SERVICES
 link_cards, build_group_pages = GP.setup(globals())

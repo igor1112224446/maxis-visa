@@ -164,9 +164,15 @@ def pages():
 
 
 def load_tm():
+    tm = {}
+    try:                                 # переводы отзывов лежат рядом с самими отзывами (reviews.py)
+        import reviews
+        tm.update(reviews.tm_en())
+    except ImportError:
+        pass
     if os.path.exists(TM_PATH):
-        return json.load(open(TM_PATH, encoding="utf-8"))
-    return {}
+        tm.update(json.load(open(TM_PATH, encoding="utf-8")))
+    return tm
 
 
 def url(f, lang):
