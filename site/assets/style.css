@@ -58,12 +58,12 @@ p{color:var(--muted)}
 
 /* header */
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.site .container{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+header.site .container{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
 .logo-mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--sign);display:grid;place-items:center;font:700 13px var(--mono)}
 .logo small{display:block;font:600 10.5px var(--mono);color:var(--muted2);letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
-nav.main{display:flex;align-items:center;gap:2px}
-nav.main>a,.dd>button{font:600 15px var(--sans);color:var(--ink);padding:10px 12px;border-radius:9px;background:none;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
+nav.main{display:flex;align-items:center;gap:2px;flex:none}
+nav.main>a,.dd>button{font:600 15px var(--sans);color:var(--ink);padding:10px 10px;white-space:nowrap;flex:none;border-radius:9px;background:none;border:0;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px}
 nav.main>a:hover,.dd>button:hover,nav.main>a.active,.dd>button.active{background:var(--bg)}
 .dd{position:relative}
 .dd-menu{position:absolute;top:calc(100% + 8px);left:-12px;width:600px;background:var(--board);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.3);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px;opacity:0;visibility:hidden;transform:translateY(6px);transition:.15s}
@@ -437,7 +437,7 @@ a.rv-svc:hover{background:var(--orange);color:#fff}
 @media (max-width:640px){.review{flex-basis:100%;padding:26px 20px 22px}.review .rv-q{width:38px;height:29px;top:20px;left:20px}.rv-photo{width:96px;height:96px}.rv-text{max-height:none;overflow:visible;border-right:0;padding:0}}
 
 /* header: compact menu so the links and the button fit before the burger menu */
-@media (min-width:1101px) and (max-width:1240px){header.site .container{gap:12px}nav.main>a,.dd>button{padding:10px 7px;font-size:14px}.header-cta{padding:12px 14px;font-size:14px}}
+@media (min-width:1101px) and (max-width:1240px){header.site .container{gap:10px}nav.main>a,.dd>button{padding:10px 5px;font-size:14px}.header-cta{padding:12px 14px;font-size:14px}}
 
 /* ---------- тест «Шансы на визу США» ---------- */
 .quiz{max-width:1000px}
