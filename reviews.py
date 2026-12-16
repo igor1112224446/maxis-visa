@@ -26,6 +26,10 @@ REVIEWS = [
      "text": "Обращался к Джульетте по поводу шенгенской визы. С первой консультации получил чёткую и конкретную информацию: какие условия, какие шансы на одобрение и сколько ждать. Визу получил без проблем. Всем доволен, рекомендую!",
      "name_en": "Dmitry Belov", "service_en": "Schengen visa",
      "text_en": "I contacted Julietta about a Schengen visa. From the very first consultation I got clear, specific information: what the requirements are, what the chances of approval are and how long to wait. I got the visa without any problems. Very happy with everything, I recommend them!"},
+    {"name": "Ирина Щербакова", "service": "Виза в Испанию", "href": "evropa.html#vizy",
+     "text": "Обращалась в агентство за помощью с оформлением визы в Испанию и ни разу не пожалела. Работала с Джульеттой — огромное ей спасибо! Всё прошло чётко, слаженно и оперативно. Особенно ценно, что когда возникла непредвиденная ситуация, Джульетта подробно всё объяснила и предложила рабочие варианты решения. В агентстве действительно нацелены на результат. Визу в итоге получила!",
+     "name_en": "Irina Shcherbakova", "service_en": "Visa to Spain",
+     "text_en": "I turned to the agency for help with a visa to Spain and never regretted it once. I worked with Julietta, a huge thank you to her! Everything went clearly, smoothly and quickly. What I valued most was that when an unexpected situation came up, Julietta explained everything in detail and offered workable solutions. The agency is truly focused on results. In the end, I got the visa!"},
 ]
 
 ON_HOME = 3          # сколько отзывов на главной; остальные — на странице «О компании»
