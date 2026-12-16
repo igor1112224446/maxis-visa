@@ -150,6 +150,7 @@ def flap(code):
 def nav_us():
     out = f'<a href="vnzh-ssha.html"><span class="gate-chip">ВНЖ</span><div><b>ВНЖ США: L-1A → EB-1C</b><span class="s">Переезд через филиал вашей компании</span></div></a>'
     out += "".join(f'<a href="{v["slug"]}.html"><span class="gate-chip">{v["code"]}</span><div><b>{v["name"]}</b><span class="s">{v["short"]}</span></div></a>' for v in VISAS)
+    out += '<a href="test-viza-ssha.html"><span class="gate-chip">?</span><div><b>Тест: шансы на визу США</b><span class="s">12 вопросов, оценка за 2 минуты</span></div></a>'
     return out
 
 def nav_eu():
@@ -164,7 +165,7 @@ def head(title, desc, active=""):
     def a(href, label, key):
         return f'<a href="{href}"{" class=\"active\"" if key == active else ""}>{label}</a>'
     mob = ('<a href="index.html">Главная</a><a href="vizy-ssha.html">США: визы и ВНЖ</a><div class="sub"><a href="vnzh-ssha.html">ВНЖ США: L-1A → EB-1C</a>'
-           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '</div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
+           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '<a href="test-viza-ssha.html">Тест: шансы на визу США</a></div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
            + "".join(f'<a href="{c["slug"]}.html">{c["name"]}: визы и ВНЖ</a>' for c in COUNTRIES)
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
     return f'''<!DOCTYPE html>
@@ -206,7 +207,7 @@ def foot():
  <div class="cols">
   <div><a class="logo" href="index.html" style="color:#fff"><span class="logo-mark">MV</span><span>MAXIS VISA<small style="color:#8B93A1">Визовый центр · Белград</small></span></a>
    <p style="margin-top:16px">Визовое направление {C['company']}. Визы и ВНЖ в США, Германию, Италию, Францию и Португалию, визы в Великобританию.</p></div>
-  <div><h4>США</h4><a href="vnzh-ssha.html">ВНЖ: L-1A → EB-1C</a>{"".join(f'<a href="{v["slug"]}.html">Виза {v["code"]}</a>' for v in VISAS)}</div>
+  <div><h4>США</h4><a href="vnzh-ssha.html">ВНЖ: L-1A → EB-1C</a>{"".join(f'<a href="{v["slug"]}.html">Виза {v["code"]}</a>' for v in VISAS)}<a href="test-viza-ssha.html">Тест на шансы</a></div>
   <div><h4>Европа</h4>{"".join(f'<a href="{c["slug"]}.html">{c["name"]}</a>' for c in COUNTRIES)}{"".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK)}<a href="evropa.html">Все страны</a></div>
   <div><h4>Контакты</h4><a href="tel:{C['phone2_href']}">{C['phone2']}</a><a href="tel:{C['phone_href']}">{C['phone']}</a><a href="mailto:{C['email']}">{C['email']}</a><a href="https://t.me/{C['tg']}">Telegram @{C['tg']}</a><a href="ceny.html">Цены</a><a href="faq.html">Вопросы и ответы</a><a href="garantii.html">Гарантии</a><a href="o-kompanii.html">О компании</a><a href="blog.html">Блог</a></div>
  </div>
@@ -885,14 +886,16 @@ import reviews as RV
 import group_pages as GP
 GROUP_SERVICES = GP.GROUP_SERVICES
 link_cards, build_group_pages = GP.setup(globals())
+import visa_test as VT                    # тест «Какие шансы получить визу в США» (test-viza-ssha.html)
+build_test_page, inject_test_links = VT.setup(globals())
 
 if __name__ == "__main__":
     build_index(); build_us_hub(); build_us_vnzh()
     for v in VISAS: build_visa(v, "us")
     for v in UK: build_visa(v, "uk")
     for c in COUNTRIES: build_country(c)
-    build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_group_pages(); build_404()
-    embed_articles()
+    build_eu_hub(); build_prices(); build_about(); build_guarantees(); build_faq_page(); build_blog(); build_contacts(); build_policy(); build_group_pages(); build_test_page(); build_404()
+    embed_articles(); inject_test_links()
     finalize()
     print(sorted(f for f in os.listdir(OUT) if f.endswith(".html")))
     import build_en                      # английская версия /en/, переключатель RU/EN, hreflang, sitemap

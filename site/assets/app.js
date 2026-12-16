@@ -30,11 +30,11 @@
       var d = new FormData(f);
       var sel = f.querySelector("select[name=visa]"), label = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : "";
       var text = EN
-        ? "Request from maxis-visa.com\nName: " + (d.get("name") || "") + "\nPhone: " + (d.get("phone") || "") + "\nService: " + label + "\nPage: " + document.title
+        ? "Request from maxis-visa.com\nName: " + (d.get("name") || "") + "\nPhone: " + (d.get("phone") || "") + "\nService: " + label + "\nPage: " + document.title + (d.get("message") ? "\n\n" + d.get("message") : "")
         : "Заявка с сайта maxis-visa.com\nИмя: " + (d.get("name") || "") + "\nТелефон: " + (d.get("phone") || "") +
-          "\nНаправление: " + (d.get("visa") || "") + "\nСтраница: " + document.title;
+          "\nНаправление: " + (d.get("visa") || "") + "\nСтраница: " + document.title + (d.get("message") ? "\n\n" + d.get("message") : "");
       // С английской версии: в CRM приходит русское название направления, а страница помечена [EN] — автоответ будет на английском
-      var payload = { name: d.get("name") || "", phone: d.get("phone") || "", visa: d.get("visa") || "", website: d.get("website") || "", page: (EN ? "[EN] " : "") + document.title };
+      var payload = { name: d.get("name") || "", phone: d.get("phone") || "", visa: d.get("visa") || "", website: d.get("website") || "", message: d.get("message") || "", page: (EN ? "[EN] " : "") + document.title };
       var btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
       function fallback() { if (WA) { try { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank"); } catch (err) {} } }
       fetch(FORM_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })

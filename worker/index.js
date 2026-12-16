@@ -150,7 +150,7 @@ async function notifyTelegram(env, lead, id, origin, chatId) {
   const rep = replyFor(lead);
   const text = "Заявка с сайта Maxis Visa №" + id + "\n" +
     `Имя: ${c(lead.name, 120)}\nКонтакт: ${c(lead.phone, 60)}\nНаправление: ${c(lead.direction, 160) || "не выбрано"}\n` +
-    `Страница: ${c(lead.page, 200)}\n\nОтвет клиенту:\n${rep.text}`;
+    `Страница: ${c(lead.page, 200)}\n` + (lead.comment ? `\n${c(lead.comment, 1500)}\n` : "") + `\nОтвет клиенту:\n${rep.text}`;
   const row = [];
   if (rep.wa) row.push({ text: "Ответить в WhatsApp", url: rep.wa });
   if (rep.tg) row.push({ text: "Ответить в Telegram", url: rep.tg });

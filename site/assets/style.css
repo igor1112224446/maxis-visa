@@ -438,3 +438,48 @@ a.rv-svc:hover{background:var(--orange);color:#fff}
 
 /* header: compact menu so the links and the button fit before the burger menu */
 @media (min-width:1101px) and (max-width:1240px){header.site .container{gap:12px}nav.main>a,.dd>button{padding:10px 8px}.header-cta{padding:12px 14px}}
+
+/* ---------- тест «Шансы на визу США» ---------- */
+.quiz{max-width:1000px}
+.quiz-box{background:var(--bg);border-radius:20px;padding:32px;max-width:760px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.quiz-count{font:700 12.5px var(--mono);color:var(--muted2);letter-spacing:.04em;text-transform:uppercase}
+.quiz-back{background:none;border:0;font:600 14px var(--sans);color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:8px}
+.quiz-back:hover{color:var(--ink);background:#fff}
+.quiz-bar{height:6px;background:#fff;border-radius:6px;overflow:hidden;margin-bottom:26px}
+.quiz-bar span{display:block;height:100%;background:var(--orange);transition:width .25s}
+.quiz-q{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px;outline:none}
+.quiz-hint{font-size:15px;margin-bottom:4px}
+.quiz-opts{display:grid;gap:10px;margin-top:20px}
+.quiz-opt{text-align:left;font:600 16px/1.35 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:15px 18px 15px 48px;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.quiz-opt::before{content:"";position:absolute;left:18px;top:50%;width:18px;height:18px;margin-top:-9px;border:2px solid #C5CAD3;border-radius:50%;background:#fff}
+.quiz-opt:hover{border-color:var(--ink)}
+.quiz-opt.on{border-color:var(--orange);background:var(--orange50)}
+.quiz-opt.on::before{border-color:var(--orange);background:radial-gradient(circle,var(--orange) 0 4px,#fff 5px)}
+.quiz-result{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start}
+.quiz-result[hidden],.quiz-box[hidden]{display:none}
+.quiz-sum{background:var(--bg);border-radius:20px;padding:32px}
+.quiz-res-top{display:flex;gap:22px;align-items:center;margin-bottom:22px}
+.quiz-score{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--ink);color:#fff;border:6px solid var(--sign)}
+.quiz-score b{font:800 38px/1 var(--mono)}.quiz-score small{font:600 11px var(--mono);color:var(--boardmuted);margin-top:4px}
+.quiz-score.lvl-high{border-color:#2BB673}.quiz-score.lvl-good{border-color:var(--mint)}.quiz-score.lvl-mid{border-color:var(--sign)}.quiz-score.lvl-low{border-color:var(--orange)}
+.quiz-res-h{font-size:clamp(24px,2.6vw,32px);outline:none}
+.quiz-meter{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,var(--orange) 0 35%,var(--sign) 35% 55%,var(--mint) 55% 75%,#2BB673 75% 100%)}
+.quiz-mark{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 2px 6px rgba(14,17,22,.3)}
+.quiz-scale{display:grid;grid-template-columns:35fr 20fr 20fr 25fr;font:600 11px var(--mono);color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 22px}
+.quiz-scale span:last-child{text-align:right}
+.quiz-warn{background:var(--orange50);border-left:4px solid var(--orange);border-radius:10px;padding:14px 16px;color:var(--ink2);font-size:15px;margin-bottom:20px}
+.quiz-factors{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:18px}
+.quiz-factors h4{font-size:16px;margin-bottom:10px}
+.quiz-factors .checks li{font-size:15px}
+.quiz-none{font-size:15px}
+.quiz-fine{font-size:13px;color:var(--muted2);margin-bottom:18px}
+.quiz-lead{background:var(--orange);border-radius:20px;padding:22px;color:#fff}
+.quiz-lead-p{color:#FFE4DC;font-size:15px;margin-bottom:14px}
+.promo-sec{padding-top:0}
+.test-promo{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--board);border-radius:20px;padding:32px 36px;flex-wrap:wrap}
+.test-promo h2{color:#fff;margin:12px 0 6px;font-size:clamp(24px,2.6vw,32px)}
+.test-promo p{color:var(--boardmuted);max-width:620px}
+.test-promo .sign{background:#2A2F36}
+@media (max-width:1100px){.quiz-result{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.quiz-box,.quiz-sum{padding:22px 18px}.quiz-factors{grid-template-columns:minmax(0,1fr)}.quiz-res-top{flex-direction:column;align-items:flex-start}.quiz-score{width:96px;height:96px}.test-promo{padding:24px}}
