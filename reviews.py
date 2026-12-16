@@ -22,6 +22,10 @@
 import os, re, html
 
 REVIEWS = [
+    {"name": "Дмитрий Белов", "service": "Шенгенская виза", "href": "evropa.html#vizy",
+     "text": "Обращался к Джульетте по поводу шенгенской визы. С первой консультации получил чёткую и конкретную информацию: какие условия, какие шансы на одобрение и сколько ждать. Визу получил без проблем. Всем доволен, рекомендую!",
+     "name_en": "Dmitry Belov", "service_en": "Schengen visa",
+     "text_en": "I contacted Julietta about a Schengen visa. From the very first consultation I got clear, specific information: what the requirements are, what the chances of approval are and how long to wait. I got the visa without any problems. Very happy with everything, I recommend them!"},
 ]
 
 ON_HOME = 3          # сколько отзывов на главной; остальные — на странице «О компании»
