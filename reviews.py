@@ -22,6 +22,10 @@
 import os, re, html
 
 REVIEWS = [
+    {"name": "Рустэм Овелян", "service": "Туристическая виза в США B1/B2", "href": "viza-b1-b2.html",
+     "text": "Оформляли через эту компанию американские турвизы для меня и девушки. Отдельная благодарность менеджеру Игорю за отличную работу (всем, кто планирует обращаться, советую записываться к нему). Документы собрали вовремя, каждый шаг был понятен. Получали визы в Сербии — одобрение прошло быстро, без каких-либо сложностей, ровно как и предсказывал Игорь. Рекомендую!",
+     "name_en": "Rustem Ovelyan", "service_en": "US B1/B2 tourist visa",
+     "text_en": "We got US tourist visas for me and my girlfriend through this company. Special thanks to the manager Igor for his excellent work (to anyone planning to contact them, I recommend booking with him). The documents were collected on time, and every step was clear. We got the visas in Serbia: the approval went quickly, without any difficulties, exactly as Igor had predicted. I recommend them!"},
     {"name": "Дмитрий Белов", "service": "Шенгенская виза", "href": "evropa.html#vizy",
      "text": "Обращался к Джульетте по поводу шенгенской визы. С первой консультации получил чёткую и конкретную информацию: какие условия, какие шансы на одобрение и сколько ждать. Визу получил без проблем. Всем доволен, рекомендую!",
      "name_en": "Dmitry Belov", "service_en": "Schengen visa",
@@ -34,10 +38,6 @@ REVIEWS = [
      "text": "Большое желание оставить отзыв! Я сотрудничала с Джульетой. С первого обращения мне была дана четкая и конкретная информация по шенгену: условия, вероятность, сроки ожидания!! Дальше, до момента получения информации о визе, ничего не менялось в озвученном! Все так и получилось, как сказала Джульета. Да, я иногда переспрашивала одно и тоже, но мне сотрудник терпеливо повторяла информацию или напоминала ссылкой, что уже все это обговаривали! Итог: виза в паспорте, приятное и позитивное ощущение от обращения и помощи. Джульета, спасибо Вам, еще раз, огромное!!! Команде и фирме больших успехов!!! Конечно, буду рекомендовать и делиться контактами! Фото сделала, когда приезжала за паспортом!",
      "name_en": "Elena Larenko", "service_en": "Schengen visa",
      "text_en": "I really want to leave a review! I worked with Julietta. From my very first request I was given clear, specific information about the Schengen visa: the requirements, the chances and the waiting time!! After that, right up to the moment I heard about the visa, nothing changed from what I had been told! Everything turned out exactly as Julietta said. Yes, sometimes I asked about the same thing again, but she patiently repeated the information or reminded me with a link that we had already discussed it all! The result: a visa in my passport and a pleasant, positive feeling about the whole experience and the help. Julietta, thank you once again, enormously!!! Great success to the team and the company!!! Of course I will recommend you and share your contacts! I took the photo when I came to pick up my passport!"},
-    {"name": "Рустэм Овелян", "service": "Туристическая виза в США B1/B2", "href": "viza-b1-b2.html",
-     "text": "Оформляли через эту компанию американские турвизы для меня и девушки. Отдельная благодарность менеджеру Игорю за отличную работу (всем, кто планирует обращаться, советую записываться к нему). Документы собрали вовремя, каждый шаг был понятен. Получали визы в Сербии — одобрение прошло быстро, без каких-либо сложностей, ровно как и предсказывал Игорь. Рекомендую!",
-     "name_en": "Rustem Ovelyan", "service_en": "US B1/B2 tourist visa",
-     "text_en": "We got US tourist visas for me and my girlfriend through this company. Special thanks to the manager Igor for his excellent work (to anyone planning to contact them, I recommend booking with him). The documents were collected on time, and every step was clear. We got the visas in Serbia: the approval went quickly, without any difficulties, exactly as Igor had predicted. I recommend them!"},
 ]
 
 ON_HOME = 3          # сколько отзывов на главной; остальные — на странице «О компании»
