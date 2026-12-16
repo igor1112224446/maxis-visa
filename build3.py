@@ -150,7 +150,6 @@ def flap(code):
 def nav_us():
     out = f'<a href="vnzh-ssha.html"><span class="gate-chip">ВНЖ</span><div><b>ВНЖ США: L-1A → EB-1C</b><span class="s">Переезд через филиал вашей компании</span></div></a>'
     out += "".join(f'<a href="{v["slug"]}.html"><span class="gate-chip">{v["code"]}</span><div><b>{v["name"]}</b><span class="s">{v["short"]}</span></div></a>' for v in VISAS)
-    out += '<a href="test-viza-ssha.html"><span class="gate-chip">?</span><div><b>Тест: шансы на визу США</b><span class="s">12 вопросов, оценка за 2 минуты</span></div></a>'
     return out
 
 def nav_eu():
@@ -165,7 +164,7 @@ def head(title, desc, active=""):
     def a(href, label, key):
         return f'<a href="{href}"{" class=\"active\"" if key == active else ""}>{label}</a>'
     mob = ('<a href="index.html">Главная</a><a href="vizy-ssha.html">США: визы и ВНЖ</a><div class="sub"><a href="vnzh-ssha.html">ВНЖ США: L-1A → EB-1C</a>'
-           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '<a href="test-viza-ssha.html">Тест: шансы на визу США</a></div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
+           + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in VISAS) + '</div><a href="evropa.html">Европа: визы и ВНЖ</a><div class="sub">'
            + "".join(f'<a href="{c["slug"]}.html">{c["name"]}: визы и ВНЖ</a>' for c in COUNTRIES)
            + "".join(f'<a href="{v["slug"]}.html">{v["name"]}</a>' for v in UK) + '</div><a href="ceny.html">Цены</a><a href="o-kompanii.html">О компании</a><a href="index.html#otzyvy">Отзывы</a><a href="blog.html">Блог</a><a href="kontakty.html">Контакты</a><a href="#form" class="btn btn-primary">Бесплатная консультация</a>')
     return f'''<!DOCTYPE html>

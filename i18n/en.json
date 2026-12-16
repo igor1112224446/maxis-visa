@@ -1874,12 +1874,7 @@
  "Главный менеджер Maxis Visa и визового направления Maxis Group в Белграде.": "Head manager of Maxis Visa and the visa division of Maxis Group in Belgrade.",
  "Главный менеджер": "Head manager",
  "Отзывы": "Reviews",
- "<1>Тест: шансы на визу США</1><2>12 вопросов, оценка за 2 минуты</2>": "<1>Test: your US visa chances</1><2>12 questions, a result in 2 minutes</2>",
- "<1>ВНЖ США: L-1A → EB-1C</1><2>Туристическая и бизнес-виза B1/B2</2><3>Студенческая виза F-1</3><4>Виза по обмену J-1</4><5>Рабочая виза H-1B</5><6>Виза L-1 для перевода сотрудников</6><7>Виза талантов O-1</7><8>Инвестиционная виза E-2</8><9>Виза невесты/жениха K-1</9><10>Тест: шансы на визу США</10>": "<1>US residency: L-1A → EB-1C</1><2>B1/B2 tourist and business visa</2><3>F-1 student visa</3><4>J-1 exchange visa</4><5>H-1B work visa</5><6>L-1 intracompany transfer visa</6><7>O-1 extraordinary ability visa</7><8>E-2 investor visa</8><9>K-1 fiancé(e) visa</9><10>Test: your US visa chances</10>",
  "Тест на шансы": "Visa chances test",
- "<1>?</1>Тест на 2 минуты": "<1>?</1>A 2-minute test",
- "Узнайте свои шансы на визу в США": "Check your chances of a US visa",
- "12 вопросов о работе, доходе и поездках — и вы увидите, что помогает получить визу, а что стоит усилить.": "12 questions about your job, income and travel, and you will see what helps you get a visa and what is worth strengthening.",
  "Пройти тест": "Take the test",
  "<1>Главная</1> / <2>США</2> / Тест": "<1>Home</1> / <2>USA</2> / Test",
  "<1>?</1>Тест на шансы": "<1>?</1>Visa chances test",
@@ -1918,5 +1913,7 @@
  "Куда попадают мои ответы?": "Where do my answers go?",
  "Ответы теста остаются в вашем браузере. Менеджер увидит их, только если вы оставите заявку после результата.": "Your test answers stay in your browser. A manager sees them only if you send a request after your result.",
  "Тест: шансы получить визу в США B1/B2 | Maxis Visa": "Test: your chances of a US B1/B2 visa | Maxis Visa",
- "Бесплатный тест из 12 вопросов: оцените шансы на туристическую визу США B1/B2 при подаче в Белграде и узнайте, что усилить.": "A free 12-question test: estimate your chances of a US B1/B2 tourist visa when applying in Belgrade and see what to strengthen."
+ "Бесплатный тест из 12 вопросов: оцените шансы на туристическую визу США B1/B2 при подаче в Белграде и узнайте, что усилить.": "A free 12-question test: estimate your chances of a US B1/B2 tourist visa when applying in Belgrade and see what to strengthen.",
+ "Оцените свои шансы на получение визы США": "Check your chances of getting a US visa",
+ "12 вопросов о работе, доходе и поездках. Результат сразу, бесплатно и без регистрации.": "12 questions about your job, income and travel. Instant result, free, no sign-up."
 }

@@ -188,25 +188,18 @@ def setup(g):
         shutil.copy(os.path.join(ROOT, "test-viza.js"), os.path.join(OUT, "assets", "test-viza.js"))
 
     def promo():
-        return (f'<section class="section white promo-sec"><div class="container"><div class="test-promo">'
-                f'<div>{sign("?", "Тест на 2 минуты")}<h2>Узнайте свои шансы на визу в США</h2>'
-                f'<p>12 вопросов о работе, доходе и поездках — и вы увидите, что помогает получить визу, а что стоит усилить.</p></div>'
+        return (f'<section class="test-band" id="test-banner"><div class="container"><div class="test-band-in">'
+                f'<h2>Оцените свои шансы на получение визы США</h2>'
+                f'<p>12 вопросов о работе, доходе и поездках. Результат сразу, бесплатно и без регистрации.</p>'
                 f'<a href="{SLUG}.html" class="btn btn-primary">Пройти тест</a></div></div></section>')
 
     def inject_links():
-        """Блок-приглашение на тест (продолжает предыдущий белый раздел): главная — после цен, США — после табло, B1/B2 — перед стоимостью."""
-        spots = {"index.html": '<div class="arrivals">', "vizy-ssha.html": None, "viza-b1-b2.html": 'id="price"'}
-        for f, marker in spots.items():
+        """Баннер «Оцените свои шансы» внизу страницы, перед формой заявки: главная и страницы виз США."""
+        pages = ["index.html", "vizy-ssha.html", "vnzh-ssha.html"] + [v["slug"] + ".html" for v in g["VISAS"]]
+        for f in pages:
             p = os.path.join(OUT, f)
             h = open(p, encoding="utf-8").read()
-            if marker == '<div class="arrivals">':
-                i = h.index(marker)
-            elif marker:
-                i = h.rindex("<section", 0, h.index(marker))
-            else:  # после раздела, который идёт за шапкой
-                i = h.index("</section>", h.index('<section class="hero')) + len("</section>")
-                i = h.index("</section>", i) + len("</section>")
-            assert 'class="section white' in h[h.rindex("<section", 0, i):i], f + ": перед блоком теста должен быть белый раздел"
+            i = h.rindex("<section", 0, h.index('id="form"')) if 'id="form"' in h else h.index("<footer")
             h = h[:i] + promo() + h[i:]
             open(p, "w", encoding="utf-8").write(h)
 
