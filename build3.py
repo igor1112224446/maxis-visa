@@ -17,6 +17,24 @@ os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 shutil.copy(os.path.join(os.path.dirname(__file__), "terminal.css"), os.path.join(OUT, "assets", "style.css"))
 shutil.copy(os.path.join(os.path.dirname(__file__), "app-terminal.js"), os.path.join(OUT, "assets", "app.js"))
 
+# ---------- Google Реклама: тег и конверсии ----------
+# id — тег аккаунта (AW-…), lead / wa / tg — метки конверсий «заявка с формы», «клик WhatsApp», «клик Telegram».
+# Пока id пустой, тег на страницы не ставится. Согласие на cookie: Consent Mode v2, по умолчанию всё запрещено
+# до нажатия «Принять» в баннере (выбор хранится в localStorage под ключом mv_consent).
+GADS = {"id": "AW-18637206602", "lead": "XeeLCO7D484dEMro9LZF", "wa": "7MHfCPHD484dEMro9LZF", "tg": "dAlJCK-V7M4dEMro9LZF"}
+
+def gads_tag():
+    if not GADS["id"]:
+        return ""
+    cfg = json.dumps(GADS)
+    return f'''<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag("consent","default",{{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500}});
+try{{if(localStorage.getItem("mv_consent")==="granted")gtag("consent","update",{{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"}});}}catch(e){{}}
+gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true);
+gtag("js",new Date());gtag("config","{GADS["id"]}");window.MV_ADS={cfg};</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GADS["id"]}"></script>
+'''
+
 def write(name, s):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(s)
 
@@ -174,7 +192,7 @@ def head(title, desc, active=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title>
+{gads_tag()}<title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -218,7 +236,7 @@ def foot():
  <p class="disclaimer">Maxis Visa — частная консалтинговая компания и не является представителем посольств, консульств, визовых центров и миграционных служб. Решение о выдаче визы или вида на жительство принимает только уполномоченный государственный орган. Государственные сборы оплачиваются заявителем отдельно.</p>
 </div></footer>
 <div class="modal" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanks-h"><div class="modal-box"><span class="tick">ЗАЯВКА ПРИНЯТА</span><h3 id="thanks-h">Спасибо за заявку!</h3><p>Менеджер свяжется с вами в течение 15 минут в рабочее время.</p><button class="btn btn-dark" type="button" data-close>Хорошо</button></div></div>
-<div class="cookie"><p>Мы используем cookie, чтобы сайт работал удобнее. <a href="politika.html#cookie">Подробнее</a></p><button class="btn btn-primary btn-sm" type="button">Ок</button></div>
+<div class="cookie"><p>Мы используем cookie, чтобы сайт работал, а с вашего согласия — для рекламы и статистики Google. <a href="politika.html#cookie">Подробнее</a></p><div class="cookie-btns"><button class="btn btn-sm cookie-no" type="button" data-consent="denied">Отклонить</button><button class="btn btn-primary btn-sm" type="button" data-consent="granted">Принять</button></div></div>
 <div class="float"><a class="f-tg" href="https://t.me/{C['tg']}" aria-label="Telegram">{TG}</a><a class="f-wa" href="https://wa.me/{C['wa']}" aria-label="WhatsApp">{WA}</a></div>
 <script src="assets/app.js"></script>
 </body></html>'''
@@ -665,7 +683,7 @@ def build_policy():
 <h2>Зачем</h2><p>Только для связи, консультации и оказания услуг по оформлению виз и ВНЖ. Мы не продаём данные и не передаём их третьим лицам, кроме случаев, необходимых для оказания услуги по вашему поручению.</p>
 <h2>Хранение</h2><p>Данные хранятся не дольше, чем нужно для оказания услуг и требований законодательства Республики Сербия.</p>
 <h2>Ваши права</h2><p>Запросить доступ, исправление или удаление данных можно по адресу {C['email']}.</p>
-<h2 id="cookie">Cookie</h2><p>Сайт использует cookie для работы и обезличенной статистики. Их можно отключить в настройках браузера.</p></article></div></section>'''
+<h2 id="cookie">Cookie</h2><p>Сайт использует cookie для работы и обезличенной статистики. Их можно отключить в настройках браузера.</p><p>Рекламные cookie Google (Google Реклама) сохраняются только после того, как вы нажмёте «Принять» в баннере о cookie. Они нужны, чтобы понимать, какая реклама приводит заявки. Без согласия Google получает только обезличенные сигналы без cookie.</p><p><button class="btn btn-sm btn-dark js-cookie-reset" type="button">Изменить выбор cookie</button></p></article></div></section>'''
     write("politika.html", b + foot())
 
 def build_404():

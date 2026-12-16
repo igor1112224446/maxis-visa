@@ -321,7 +321,7 @@ footer.site p{color:#8B93A1;font-size:14px}
 .modal-box .tick{font:800 13px var(--mono);background:var(--ink);color:var(--sign);display:inline-block;padding:8px 12px;border-radius:8px;margin-bottom:16px;letter-spacing:.06em}
 .modal-box p{margin:8px 0 22px}
 .cookie{position:fixed;left:16px;bottom:16px;max-width:400px;background:var(--board);color:#fff;border-radius:14px;padding:16px 18px;display:none;gap:14px;align-items:center;z-index:90;font-size:13.5px}
-.cookie.show{display:flex}.cookie p{font-size:13.5px;color:#D1D5DB}.cookie a{color:var(--sign)}
+.cookie.show{display:flex;flex-direction:column;align-items:flex-start}.cookie-btns{display:flex;gap:8px;flex-shrink:0}.cookie .cookie-no{background:transparent;color:#D1D5DB;border:1px solid #4B5563}.cookie p{font-size:13.5px;color:#D1D5DB}.cookie a{color:var(--sign)}
 .float{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:10px}
 .float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .float a svg{width:25px;height:25px;fill:#fff}

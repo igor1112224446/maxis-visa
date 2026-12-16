@@ -5,6 +5,20 @@
   var WA = document.body.getAttribute("data-wa") || "";
   var EN = document.documentElement.lang === "en";
 
+  // Конверсии Google Рекламы (настройки — GADS в build3.py). Без тега ничего не делает.
+  function conv(kind) {
+    var A = window.MV_ADS;
+    if (!A || !A.id || !A[kind] || typeof window.gtag !== "function") return;
+    window.gtag("event", "conversion", { send_to: A.id + "/" + A[kind] });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/^https:\/\/wa\.me\//.test(href)) conv("wa");
+    else if (/^https:\/\/t\.me\//.test(href)) conv("tg");
+  }, true);
+
   function tick() {
     var t;
     try { t = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Belgrade" }).format(new Date()); }
@@ -38,15 +52,27 @@
       var btn = f.querySelector("button[type=submit]"); if (btn) btn.disabled = true;
       function fallback() { if (WA) { try { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank"); } catch (err) {} } }
       fetch(FORM_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
-        .then(function (r) { if (!r.ok) throw new Error(); f.reset(); openModal(); })
+        .then(function (r) { if (!r.ok) throw new Error(); f.reset(); openModal(); conv("lead"); })
         .catch(function () { f.reset(); openModal(); fallback(); })
         .finally(function () { if (btn) btn.disabled = false; });
     });
   });
 
-  var cookie = document.querySelector(".cookie"), ok = false;
-  try { ok = localStorage.getItem("mv_cookie") === "1"; } catch (e) {}
-  if (cookie && !ok) cookie.classList.add("show");
-  var cb = document.querySelector(".cookie button");
-  if (cb) cb.addEventListener("click", function () { cookie.classList.remove("show"); try { localStorage.setItem("mv_cookie", "1"); } catch (e) {} });
+  // Баннер cookie: «Принять» включает рекламные и аналитические cookie Google (Consent Mode v2), «Отклонить» — нет.
+  var cookie = document.querySelector(".cookie"), choice = null;
+  try { choice = localStorage.getItem("mv_consent"); } catch (e) {}
+  if (cookie && !choice) cookie.classList.add("show");
+  function setConsent(v) {
+    try { localStorage.setItem("mv_consent", v); } catch (e) {}
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+    }
+    if (cookie) cookie.classList.remove("show");
+  }
+  document.querySelectorAll(".cookie [data-consent]").forEach(function (b) {
+    b.addEventListener("click", function () { setConsent(b.getAttribute("data-consent")); });
+  });
+  document.querySelectorAll(".js-cookie-reset").forEach(function (b) {
+    b.addEventListener("click", function () { if (cookie) cookie.classList.add("show"); });
+  });
 })();
