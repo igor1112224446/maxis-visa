@@ -309,6 +309,8 @@ footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:3
 footer.site h4{color:#fff;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
 footer.site a{color:var(--boardmuted);display:block;padding:4px 0;text-decoration:none}
 footer.site a:hover{color:#fff}
+footer.site .disclaimer a{display:inline;padding:0;color:#8B93A1;text-decoration:underline}
+footer.site .disclaimer a:hover{color:#fff}
 footer.site p{color:#8B93A1;font-size:14px}
 .fb{border-top:1px solid var(--boardline);padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
 .fb a{display:inline;padding:0;margin-left:18px}
